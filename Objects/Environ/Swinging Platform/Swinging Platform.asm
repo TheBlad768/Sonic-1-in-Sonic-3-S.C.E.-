@@ -193,7 +193,7 @@ SwingingPlatform_Move:
 
 .notflipy
 
-		; MoveSprite_CircularSimple
+		; circular
 		jsr	(GetSineCosine).w
 		swap	d0
 		clr.w	d0

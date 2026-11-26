@@ -125,7 +125,7 @@ SpikeBall_LZ_Move:
 		add.w	d0,angle(a0)
 		move.b	angle(a0),d0
 
-		; MoveSprite_CircularSimple
+		; circular
 		jsr	(GetSineCosine).w
 		swap	d0
 		clr.w	d0
