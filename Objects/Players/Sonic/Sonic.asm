@@ -906,10 +906,11 @@ loc_1132E:
 loc_11332:
 		move.b	angle(a0),d0
 		jsr	(GetSineCosine).w
-		muls.w	ground_vel(a0),d1
+		move.w	ground_vel(a0),d2
+		muls.w	d2,d1
 		asr.l	#8,d1
 		move.w	d1,x_vel(a0)
-		muls.w	ground_vel(a0),d0
+		muls.w	d2,d0
 		asr.l	#8,d0
 		move.w	d0,y_vel(a0)
 
@@ -1087,9 +1088,9 @@ locret_11506:
 
 Sonic_RollSpeed:
 		move.w	Max_speed-Max_speed(a4),d6
-		asl.w	d6
+		add.w	d6,d6								; multiply by 2
 		move.w	Acceleration-Max_speed(a4),d5
-		asr.w	d5
+		asr.w	d5								; division by 2
 
 		; check
 		tst.b	(Super_Sonic_Knux_flag).w
@@ -1251,7 +1252,7 @@ loc_11648:
 Sonic_ChgJumpDir:
 		move.w	Max_speed-Max_speed(a4),d6
 		move.w	Acceleration-Max_speed(a4),d5
-		asl.w	d5
+		add.w	d5,d5								; multiply by 2
 
 	if PlayerRollJumpLock
 		btst	#status.player.rolljumping,status(a0)				; did Sonic jump from rolling?
@@ -2084,8 +2085,7 @@ Player_SlopeResist:
 		bhs.s	locret_11DDA
 		move.b	angle(a0),d0
 		jsr	(GetSineCosine).w
-		muls.w	#$20,d0
-		asr.l	#8,d0
+		asr.w	#8-5,d0
 		tst.w	ground_vel(a0)
 		beq.s	loc_11DDC
 		bmi.s	loc_11DD6
@@ -2124,13 +2124,16 @@ Player_RollRepel:
 		bhs.s	locret_11E28
 		move.b	angle(a0),d0
 		jsr	(GetSineCosine).w
-		muls.w	#$50,d0
-		asr.l	#8,d0
+		asl.w	#4,d0								; multiply by $50
+		move.w	d0,d1
+		asl.w	#2,d0
+		add.w	d1,d0
+		asr.w	#8,d0
 		tst.w	ground_vel(a0)
 		bmi.s	loc_11E1E
 		tst.w	d0
 		bpl.s	loc_11E18
-		asr.l	#2,d0
+		asr.w	#2,d0
 
 loc_11E18:
 		add.w	d0,ground_vel(a0)
@@ -2140,7 +2143,7 @@ loc_11E18:
 loc_11E1E:
 		tst.w	d0
 		bmi.s	loc_11E24
-		asr.l	#2,d0
+		asr.w	#2,d0
 
 loc_11E24:
 		add.w	d0,ground_vel(a0)

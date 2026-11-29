@@ -109,13 +109,21 @@ bossfinal_plasmaball.xpos		ds.w 1						; (2 bytes)
 
 ; =============== S U B R O U T I N E =======================================
 
+BossFinal_PlasmaBall_Xpos:
+
+		; devon pos fix
+		dc.w 0			; 0
+		dc.w -($59*1)		; 2
+		dc.w -($59*2)		; 4
+		dc.w -($59*3)		; 6
+; ---------------------------------------------------------------------------
+
 Obj_BossFinal_PlasmaBall:
 
 		; calc xpos
 		jsr	(Random_Number).w
 		move.w	subtype(a0),d1
-		lsr.w	d1								; division by 2
-		muls.w	#-$59,d1							; devon fix
+		move.w	BossFinal_PlasmaBall_Xpos(pc,d1.w),d1
 		move.w	(Camera_max_X_pos).w,d2
 		addi.w	#$118,d2
 		add.w	d2,d1
