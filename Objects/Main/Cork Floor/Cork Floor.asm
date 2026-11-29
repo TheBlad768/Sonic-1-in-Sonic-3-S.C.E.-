@@ -35,9 +35,11 @@ Obj_CorkFloor:
 ; ---------------------------------------------------------------------------
 
 .solid
-		move.w	(Chain_bonus_counter).w,corkfloor.bonus(a0)
-		move.b	(Player_1+anim).w,corkfloor.p1_anim(a0)
-		move.b	(Player_2+anim).w,corkfloor.p2_anim(a0)
+		move.w	(Chain_bonus_counter).w,corkfloor.bonus(a0)			; copy chain bonus counter
+		move.b	(Player_1+anim).w,corkfloor.p1_anim(a0)				; copy Sonic's animation
+		move.b	(Player_2+anim).w,corkfloor.p2_anim(a0)				; copy Tails's animation
+
+		; solid
 		moveq	#$B,d1
 		add.b	width_pixels(a0),d1
 		moveq	#0,d2
@@ -46,49 +48,51 @@ Obj_CorkFloor:
 		addq.w	#1,d3
 		move.w	x_pos(a0),d4
 		jsr	(SolidObjectFull).w
+
+		; check standing
 		moveq	#standing_mask,d0
-		and.b	status(a0),d0
-		bne.s	.smash
+		and.b	status(a0),d0							; is Sonic or Tails standing on the object?
+		bne.s	.smash								; if yes, branch
 
 .draw
 		jmp	(Sprite_OnScreen_Test).w
 ; ---------------------------------------------------------------------------
 
 .smash
-		cmpi.b	#p1_standing|p2_standing,d0					; is Sonic and Tails standing on the object?
-		bne.s	.checkroll2							; if not, branch
-		cmpi.b	#AniIDSonAni_Roll,corkfloor.p1_anim(a0)				; check player 1
-		beq.s	.checkroll
-		cmpi.b	#AniIDSonAni_Roll,corkfloor.p2_anim(a0)				; check player 2
-		bne.s	.draw
+		cmpi.b	#standing_mask,d0						; is Sonic and Tails standing on the object?
+		bne.s	.checkTails							; if not, branch
+		cmpi.b	#AniIDSonAni_Roll,corkfloor.p1_anim(a0)				; is Sonic rolling?
+		beq.s	.checkroll							; if yes, branch
+		cmpi.b	#AniIDSonAni_Roll,corkfloor.p2_anim(a0)				; is Tails rolling?
+		bne.s	.draw								; if not, branch
 
 .checkroll
 		lea	(Player_1).w,a1							; a1=character
 		move.b	corkfloor.p1_anim(a0),d0
-		bsr.s	.Sonicroll
+		bsr.s	.checkroll2
 		lea	(Player_2).w,a1							; a1=character
 		move.b	corkfloor.p2_anim(a0),d0
-		bsr.s	.Sonicroll
+		bsr.s	.checkroll2
 		bra.s	.getbonus
 ; ---------------------------------------------------------------------------
 
-.checkroll2
+.checkTails
 		move.b	d0,d1
 		andi.b	#p1_standing,d1
 		beq.s	.getbonus2
-		cmpi.b	#AniIDSonAni_Roll,corkfloor.p1_anim(a0)
-		bne.s	.draw
+		cmpi.b	#AniIDSonAni_Roll,corkfloor.p1_anim(a0)				; is Tails rolling?
+		bne.s	.draw								; if not, branch
 		lea	(Player_1).w,a1							; a1=character
-		bsr.s	.Tailsroll
+		bsr.s	.setroll
 		bra.s	.getbonus
 
 ; =============== S U B R O U T I N E =======================================
 
-.Sonicroll
+.checkroll2
 		cmpi.b	#AniIDSonAni_Roll,d0
 		bne.s	.notroll
 
-.Tailsroll
+.setroll
 		bset	#status.player.rolling,status(a1)
 		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a1)
@@ -108,14 +112,14 @@ Obj_CorkFloor:
 		cmpi.b	#AniIDSonAni_Roll,corkfloor.p2_anim(a0)
 		bne.w	.draw
 		lea	(Player_2).w,a1							; a1=character
-		bsr.s	.Tailsroll
+		bsr.s	.setroll
 
 .getbonus
 		move.w	corkfloor.bonus(a0),(Chain_bonus_counter).w
 		andi.b	#~(standing_mask)&$FF,status(a0)
 
 		; break
-		movea.l	corkfloor.frag_ptr(a0),a4					; CorkFloor_Speeds
+		movea.l	corkfloor.frag_ptr(a0),a4					; use fragments that move
 		addq.b	#1,mapping_frame(a0)
 		move.l	#.fall,code_addr(a0)
 		jsr	(BreakObjectToPieces).l
@@ -123,10 +127,12 @@ Obj_CorkFloor:
 		; draw score...
 
 .fall
-		jsr	(MoveSprite2).w
-		addi.w	#$18,y_vel(a0)
 		tst.b	render_flags(a0)						; object visible on the screen?
 		bpl.s	.delete								; if not, branch
+
+		MoveSprite , $18							; make obj fall
+
+		; draw
 		jmp	(Draw_Sprite).w
 ; ---------------------------------------------------------------------------
 
@@ -136,8 +142,10 @@ Obj_CorkFloor:
 ; =============== S U B R O U T I N E =======================================
 
 CorkFloor_Bottom:
-		move.w	(Player_1+y_vel).w,corkfloor.p1_yvel(a0)
-		move.w	(Player_2+y_vel).w,corkfloor.p2_yvel(a0)
+		move.w	(Player_1+y_vel).w,corkfloor.p1_yvel(a0)			; copy Sonic's speed
+		move.w	(Player_2+y_vel).w,corkfloor.p2_yvel(a0)			; copy Tails's speed
+
+		; solid
 		moveq	#$B,d1
 		add.b	width_pixels(a0),d1
 		moveq	#0,d2
@@ -146,9 +154,11 @@ CorkFloor_Bottom:
 		addq.w	#1,d3
 		move.w	x_pos(a0),d4
 		jsr	(SolidObjectFull).w
+
+		; check bottom
 		swap	d6
-		andi.w	#touch_bottom_mask,d6
-		bne.s	.smash
+		andi.w	#touch_bottom_mask,d6						; are Sonic or Tails touching the bottom?
+		bne.s	.smash								; if yes, branch
 
 .draw
 		jmp	(Sprite_OnScreen_Test).w
@@ -156,27 +166,29 @@ CorkFloor_Bottom:
 
 .smash
 		move.b	d6,d0
-		andi.b	#p1_touch_bottom,d0
-		beq.s	.p2
+		andi.b	#p1_touch_bottom,d0						; is Tails touching the bottom?
+		beq.s	.checkTails							; if yes, branch
+
+		; check player roll
 		lea	(Player_1).w,a1							; a1=character
-		move.w	corkfloor.p1_yvel(a0),y_vel(a1)
+		move.w	corkfloor.p1_yvel(a0),y_vel(a1)					; set Sonic's speed
 		andi.b	#p2_touch_bottom,d6
 		beq.s	.break
 		lea	(Player_2).w,a1							; a1=character
-		move.w	corkfloor.p2_yvel(a0),y_vel(a1)
+		move.w	corkfloor.p2_yvel(a0),y_vel(a1)					; set Tails's speed
 		bra.s	.break
 ; ---------------------------------------------------------------------------
 
-.p2
+.checkTails
 		andi.b	#p2_touch_bottom,d6
 		beq.s	.draw
 		lea	(Player_2).w,a1							; a1=character
-		move.w	corkfloor.p2_yvel(a0),y_vel(a1)
+		move.w	corkfloor.p2_yvel(a0),y_vel(a1)					; set Tails's speed
 
 .break
 
 		; clear player standing
-		jsr	(Displace_PlayerOffObject).w					; release Sonic from object
+		jsr	(Displace_PlayerOffObject).w					; release Player from object
 
 		; break
 		movea.l	corkfloor.frag_ptr(a0),a4					; CorkFloor_Speeds
