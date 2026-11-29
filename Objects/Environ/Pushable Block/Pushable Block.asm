@@ -82,8 +82,10 @@ Obj_PushableBlock:
 		move.w	x_pos(a0),-(sp)
 		movea.l	wait_addr(a0),a1
 		jsr	(a1)
-		move.b	(Player_1+status).w,movingblock.p1_status(a0)
-		move.b	(Player_2+status).w,movingblock.p2_status(a0)
+		move.b	(Player_1+status).w,movingblock.p1_status(a0)			; copy Sonic's status
+		move.b	(Player_2+status).w,movingblock.p2_status(a0)			; copy Tails's status
+
+		; solid
 		moveq	#$B,d1
 		add.b	width_pixels(a0),d1
 		moveq	#32/2,d2							; height
@@ -240,8 +242,10 @@ PushableBlock_Floating:									; floating block on lava
 		; normal push
 		movea.l	wait_addr(a0),a1
 		jsr	(a1)
-		move.b	(Player_1+status).w,movingblock.p1_status(a0)
-		move.b	(Player_2+status).w,movingblock.p2_status(a0)
+		move.b	(Player_1+status).w,movingblock.p1_status(a0)			; copy Sonic's status
+		move.b	(Player_2+status).w,movingblock.p2_status(a0)			; copy Tails's status
+
+		; solid
 		moveq	#$B,d1
 		add.b	width_pixels(a0),d1
 		moveq	#32/2,d2							; height

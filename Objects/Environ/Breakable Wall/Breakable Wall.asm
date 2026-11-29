@@ -35,6 +35,8 @@ Obj_BreakableWall:
 .main
 		move.w	(Player_1+x_vel).w,breakablewall.p1_speed(a0)			; load Sonic's horizontal speed
 		move.w	(Player_2+x_vel).w,breakablewall.p2_speed(a0)			; load Tails's horizontal speed
+
+		; solid
 		moveq	#$B,d1
 		add.b	width_pixels(a0),d1
 		moveq	#0,d2
@@ -188,16 +190,10 @@ BreakObjectToPieces2:
 		addq.w	#6,a3								; next mappings
 		move.l	d4,code_addr(a1)						; set object address
 		move.b	d5,render_flags(a1)						; set render type
-		move.w	art_tile(a0),art_tile(a1)
-		move.w	x_pos(a0),x_pos(a1)
-		move.w	y_pos(a0),y_pos(a1)
-
-		; this is not a bug because the design of this object is that priority is set to $200
-		; copying priority as a byte would lead to $8 being 0x02 and $9 being 00 by default would still end up as $200 anyway but if you
-		; change priority to something like $280 it would bug up so using a word here is a better case
-
-		move.b	priority(a0),priority(a1)
-		move.w	height_pixels(a0),height_pixels(a1)				; set height and width
+		move.w	art_tile(a0),art_tile(a1)					; copy VRAM address
+		move.w	x_pos(a0),x_pos(a1)						; copy xpos
+		move.w	y_pos(a0),y_pos(a1)						; copy ypos
+		move.l	height_pixels(a0),height_pixels(a1)				; copy height, width and priority
 
 .load
 		move.l	a3,mappings_addr(a1)						; get mappings pointer

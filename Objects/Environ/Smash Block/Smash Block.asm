@@ -112,6 +112,8 @@ Obj_SmashBlock:
 .getbonus
 		move.w	smashblock.bonus(a0),(Chain_bonus_counter).w
 		andi.b	#~(standing_mask)&$FF,status(a0)
+
+		; break
 		movea.l	smashblock.frag_ptr(a0),a4					; use fragments that move
 		addq.b	#1,mapping_frame(a0)
 		move.l	#.fall,code_addr(a0)
