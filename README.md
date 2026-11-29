@@ -175,7 +175,7 @@ I am not currently aware of any issues.
     ; ---------------------------------------------------------------------------
     ;  Title Card zone names
     ; ---------------------------------------------------------------------------
-    
+
     TitleCardName_ZONE =					"ZONE"
     TitleCardName_GHZ =					"GREEN HILL"
     TitleCardName_MZ =					"MARBLE"
@@ -217,7 +217,7 @@ The assembler used here is Flamewing's modified version of The Macro Assembler A
 
 <details>
 <summary>Answer</summary>
- 
+
 ![AS]
 
 [AS]: https://i.imgur.com/dYq4mPl.gif
