@@ -1966,10 +1966,11 @@ loc_14B58:
 loc_14B5C:
 		move.b	angle(a0),d0
 		jsr	(GetSineCosine).w
-		muls.w	ground_vel(a0),d1
+		move.w	ground_vel(a0),d2
+		muls.w	d2,d1
 		asr.l	#8,d1
 		move.w	d1,x_vel(a0)
-		muls.w	ground_vel(a0),d0
+		muls.w	d2,d0
 		asr.l	#8,d0
 		move.w	d0,y_vel(a0)
 
@@ -2149,9 +2150,9 @@ locret_14D30:
 
 Tails_RollSpeed:
 		move.w	Max_speed_P2-Max_speed_P2(a4),d6
-		asl.w	d6
+		add.w	d6,d6								; multiply by 2
 		move.w	Acceleration_P2-Max_speed_P2(a4),d5
-		asr.w	d5
+		asr.w	d5								; division by 2
 		tst.b	(Super_Tails_flag).w
 		beq.s	loc_14D46
 		moveq	#6,d5
@@ -2311,7 +2312,7 @@ loc_14E72:
 Tails_ChgJumpDir:
 		move.w	Max_speed_P2-Max_speed_P2(a4),d6
 		move.w	Acceleration_P2-Max_speed_P2(a4),d5
-		asl.w	d5
+		add.w	d5,d5								; multiply by 2
 
 	if PlayerRollJumpLock
 		btst	#status.player.rolljumping,status(a0)				; did Tails jump from rolling?

@@ -103,11 +103,8 @@ Obj73_MakeLava:
 		addi.w	#$E8,d0
 		move.w	d0,y_pos(a1)							; set Y position
 		jsr	(Random_Number).w
-		swap	d0
-		clr.w	d0
-		swap	d0
-		divu.w	#$50,d0
-		swap	d0
+		mulu.w	#ceil(65536,820),d0						; here we will use 'magic number'
+		swap	d0								; get the result
 		moveq	#$78,d1
 		add.w	(Camera_max_X_pos).w,d1
 		add.w	d1,d0

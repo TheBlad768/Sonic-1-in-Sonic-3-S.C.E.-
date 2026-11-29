@@ -648,9 +648,9 @@ SpecialStage_ShowLayout:
 		jsr	(GetSineCosine).w
 		move.w	d0,d4
 		move.w	d1,d5
-		muls.w	#$18,d4
-		muls.w	#$18,d5
-		moveq	#0,d2
+		moveq	#$18,d2
+		muls.w	d2,d4
+		muls.w	d2,d5
 		move.w	(Camera_X_pos_copy).w,d2
 		divu.w	#$18,d2
 		swap	d2

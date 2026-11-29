@@ -196,10 +196,13 @@ loc_1BAA8:
 		andi.b	#$C0,d0
 		neg.b	d0
 		jsr	(GetSineCosine).w
-		muls.w	ground_vel(a0),d1
+		move.w	ground_vel(a0),d2
+		muls.w	d2,d1
 		add.l	d1,x_pos(a0)
-		muls.w	ground_vel(a0),d0
+		muls.w	d2,d0
 		add.l	d0,y_pos(a0)
+
+		; check
 		movem.l	d0-d1,-(sp)
 		move.l	y_pos(a0),d2
 		move.l	x_pos(a0),d3
@@ -362,8 +365,9 @@ SpecialStagePlayer_Fall:
 	endif
 
 		jsr	(GetSineCosine).w
-		muls.w	#$2A,d0
-		muls.w	#$2A,d1
+		moveq	#$2A,d4
+		muls.w	d4,d0
+		muls.w	d4,d1
 		movem.w	x_vel(a0),d4-d5							; load xy speed
 		asl.l	#8,d4
 		asl.l	#8,d5

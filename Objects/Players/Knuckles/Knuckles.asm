@@ -1699,10 +1699,11 @@ loc_17360:
 loc_17364:
 		move.b	angle(a0),d0
 		jsr	(GetSineCosine).w
-		muls.w	ground_vel(a0),d1
+		move.w	ground_vel(a0),d2
+		muls.w	d2,d1
 		asr.l	#8,d1
 		move.w	d1,x_vel(a0)
-		muls.w	ground_vel(a0),d0
+		muls.w	d2,d0
 		asr.l	#8,d0
 		move.w	d0,y_vel(a0)
 
@@ -1880,9 +1881,9 @@ locret_17538:
 
 Knux_RollSpeed:
 		move.w	Max_speed-Max_speed(a4),d6
-		asl.w	d6
+		add.w	d6,d6								; multiply by 2
 		move.w	Acceleration-Max_speed(a4),d5
-		asr.w	d5
+		asr.w	d5								; division by 2
 		tst.b	(Super_Sonic_Knux_flag).w
 		beq.s	loc_1754E
 		moveq	#6,d5
@@ -2042,7 +2043,7 @@ loc_1767A:
 Knux_ChgJumpDir:
 		move.w	Max_speed-Max_speed(a4),d6
 		move.w	Acceleration-Max_speed(a4),d5
-		asl.w	d5
+		add.w	d5,d5								; multiply by 2
 
 	if PlayerRollJumpLock
 		btst	#status.player.rolljumping,status(a0)				; did Knuckles jump from rolling?
