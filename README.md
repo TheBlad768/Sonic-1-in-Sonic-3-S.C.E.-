@@ -175,7 +175,7 @@ I am not currently aware of any issues.
     ; ---------------------------------------------------------------------------
     ;  Title Card zone names
     ; ---------------------------------------------------------------------------
-    
+
     TitleCardName_ZONE =					"ZONE"
     TitleCardName_GHZ =					"GREEN HILL"
     TitleCardName_MZ =					"MARBLE"
@@ -217,7 +217,7 @@ The assembler used here is Flamewing's modified version of The Macro Assembler A
 
 <details>
 <summary>Answer</summary>
- 
+
 ![AS]
 
 [AS]: https://i.imgur.com/dYq4mPl.gif
@@ -330,7 +330,7 @@ Try to keep 2 passes at all times. If you see 3, 4 or more passes, you should fi
 <p align="center">
   <a href="https://shc.zone/entries/contest2026/1426" target="_blank">SHC Page</a>
   <br><br>
-  <img src="https://i.imgur.com/yQqyWCl.png" style="max-width:100%;">
+  <img src="https://i.imgur.com/GrMotUa.png" style="max-width:100%;">
 </p>
 </details>
 
