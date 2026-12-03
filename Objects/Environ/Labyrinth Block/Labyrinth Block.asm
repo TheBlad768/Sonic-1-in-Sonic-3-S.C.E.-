@@ -109,9 +109,7 @@ LabyrinthBlock_Nudge:
 .bend
 		move.b	labyrinthblock.bend(a0),d0
 		jsr	(GetSineCosine).w
-		move.w	#$400,d1
-		muls.w	d1,d0
-		swap	d0
+		asr.w	#6,d0
 		add.w	labyrinthblock.origY(a0),d0
 		move.w	d0,y_pos(a0)
 

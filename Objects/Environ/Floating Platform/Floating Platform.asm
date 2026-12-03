@@ -8,7 +8,6 @@
 
 floatingplatform.origX			ds.w 1						; original x-axis position (2 bytes)
 floatingplatform.copyX			ds.w 1						; copy x-axis position (2 bytes)
-floatingplatform.rangeX			ds.w 1						; (2 bytes)
 floatingplatform.origY			ds.w 1						; original y-axis position (2 bytes)
 floatingplatform.timer			ds.w 1						; (2 bytes)
 floatingplatform.bend			ds.b 1						; (1 byte)
@@ -36,10 +35,10 @@ Obj_FloatingPlatform:
 		move.l	d0,mappings_addr(a0)
 		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		move.l	#makeLongBW(34/2,64/2,priority_4),height_pixels(a0)		; set height, width and priority
-		move.w	x_pos(a0),floatingplatform.origX(a0)
+		move.w	x_pos(a0),d0
+		move.w	d0,floatingplatform.origX(a0)
+		move.w	d0,floatingplatform.copyX(a0)					; out_of_xrange
 		move.w	y_pos(a0),floatingplatform.origY(a0)
-		move.w	#$80+320+$40+$80,floatingplatform.rangeX(a0)			; out_of_xrange
-		move.w	x_pos(a0),floatingplatform.copyX(a0)				; out_of_xrange
 
 		; check
 		moveq	#$F,d0
@@ -51,9 +50,9 @@ Obj_FloatingPlatform:
 .skip
 		add.b	d0,d0
 		move.b	d0,subtype.byte(a0)
-		move.l	#loc_255F4,code_addr(a0)
+		move.l	#.main,code_addr(a0)
 
-loc_255F4:
+.main
 		move.w	x_pos(a0),-(sp)
 		moveq	#0,d0
 		move.b	subtype.byte(a0),d0
@@ -61,7 +60,7 @@ loc_255F4:
 		jsr	FloatingPlatform_TypeIndex(pc,d0.w)
 		move.w	(sp)+,d4
 		tst.b	render_flags(a0)						; object visible on the screen?
-		bpl.s	loc_25628							; if not, branch
+		bpl.s	.chkdel								; if not, branch
 
 		; solid
 		moveq	#0,d1
@@ -69,23 +68,10 @@ loc_255F4:
 		moveq	#(16/2)+1,d3							; height+1
 		jsr	(SolidObjectTop).w
 
-loc_25628:
+.chkdel
 		moveq	#-$80,d0							; round down to nearest $80
 		and.w	floatingplatform.copyX(a0),d0					; get object position
-		sub.w	(Camera_X_pos_coarse_back).w,d0
-		cmp.w	floatingplatform.rangeX(a0),d0
-		bhi.s	loc_25642
-		jmp	(Draw_Sprite).w
-; ---------------------------------------------------------------------------
-
-loc_25642:
-		move.w	respawn_addr(a0),d0						; get address in respawn table
-		beq.s	.delete								; if it's zero, it isn't remembered
-		movea.w	d0,a2								; load address into a2
-		bclr	#respawn_addr.state,(a2)					; turn on the slot
-
-.delete
-		jmp	(Delete_Current_Object).w
+		jmp	(Sprite_OnScreen_Test2).w
 
 ; =============== S U B R O U T I N E =======================================
 
@@ -133,21 +119,25 @@ FloatingPlatform_LeftRight:								; type01(Left/Right) and type05(Right/Left)
 ; =============== S U B R O U T I N E =======================================
 
 FloatingPlatform_Nudge:									; type00
+
+		; check standing
 		moveq	#standing_mask,d0
 		and.b	status(a0),d0							; is Sonic or Tails standing on the object?
-		bne.s	loc_24FA6							; if yes, branch
+		bne.s	.down								; if yes, branch
+
+		; check
 		tst.b	floatingplatform.bend(a0)
-		beq.s	loc_24FB2
+		beq.s	.bend
 		subq.b	#4,floatingplatform.bend(a0)					; platform up
-		bra.s	loc_24FB2
+		bra.s	.bend
 ; ---------------------------------------------------------------------------
 
-loc_24FA6:
+.down
 		cmpi.b	#$40,floatingplatform.bend(a0)
-		beq.s	loc_24FB2
+		beq.s	.bend
 		addq.b	#4,floatingplatform.bend(a0)					; platform down
 
-loc_24FB2:
+.bend
 		move.b	floatingplatform.bend(a0),d0
 		jsr	(GetSineCosine).w
 		asr.w	#6,d0
@@ -283,7 +273,7 @@ Obj_FallingPlatformIntangible:
 		move.w	d0,floatingplatform.copyX(a0)
 
 .draw
-		bra.w	loc_25628
+		bra.w	Obj_FloatingPlatform.chkdel
 
 ; =============== S U B R O U T I N E =======================================
 
