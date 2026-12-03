@@ -232,7 +232,10 @@ loc_1388C:
 		bsr.w	Tails_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.plc								; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 .plc
 		bsr.w	Tails_Load_PLC
@@ -1227,7 +1230,10 @@ loc_14492:
 		or.b	d0,status(a1)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_144BA							; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a1)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a1)
 
 loc_144BA:
 		subq.b	#1,anim_frame_timer(a1)
@@ -1360,7 +1366,10 @@ sub_1459E:
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	locret_14630							; if not, branch
 		subi.w	#56,y_pos(a1)
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a1)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a1)
 
 locret_14630:
 		rts
@@ -3324,7 +3333,10 @@ sub_15842:
 		bsr.s	Tails_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_15856							; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 loc_15856:
 		bra.w	Tails_Load_PLC
@@ -3617,7 +3629,10 @@ loc_15A7A:
 		or.b	d2,render_flags(a0)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_15A92							; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 loc_15A92:
 		lsr.b	#3,d0

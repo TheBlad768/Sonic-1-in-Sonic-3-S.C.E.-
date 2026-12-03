@@ -90,23 +90,24 @@ SpecialStage.exit_flag					ds.b 1
 
 ; ---------------------------------------------------------------------------
 
-SpecialStage_VDP:
+SpecialStage_VDP: vdplistheader
 		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
 		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
 		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
 		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
 		dc.w regBGColor(2,0)							; set background color (line 3; color 0)
-		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_LINE)			; line scroll mode
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_LINE)			; set full-screen vertical scrolling, line horizontal scrolling
 		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
-		dc.w regPlaneSize(64,64)						; 64x64 cell nametable area
+		dc.w regPlaneSize(64,64)						; set 64x64 cell nametable area (512x512)
 		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
 		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
-		dc.w 0									; end marker
-SpecialStage_VDP2:
+SpecialStage_VDP_end
+
+SpecialStage_VDP2: vdplistheader
 		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
 		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
-		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
-		dc.w 0									; end marker
+		dc.w regPlaneSize(64,32)						; set 64x32 cell nametable area (512x256)
+SpecialStage_VDP2_end
 
 ; =============== S U B R O U T I N E =======================================
 

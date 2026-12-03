@@ -174,7 +174,10 @@ loc_165D8:
 		bsr.w	Knuckles_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.plc								; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 .plc
 		bsr.w	Knuckles_Load_PLC
@@ -2724,7 +2727,10 @@ sub_17D1E:
 		bsr.s	Knuckles_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_17D2C							; if not, branch
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
+
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 loc_17D2C:
 		bra.w	Knuckles_Load_PLC
