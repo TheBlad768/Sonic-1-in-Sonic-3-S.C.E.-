@@ -123,9 +123,9 @@ SBZ2_Resize:
 
 		; lock controls and physics
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) | \
+			bit2mask(object_control.no_interaction) \
 		),(Player_2+object_control).w
 
 		move.w	#$A,(Tails_CPU_routine).w					; disable CPU
@@ -138,16 +138,16 @@ SBZ2_Resize:
 
 		; lock controls and physics
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) | \
+			bit2mask(object_control.no_interaction) \
 		),(Player_1+object_control).w
 
 		; save player status
 		move.b	(Player_1+status).w,(SBZ2_player_roll).w
 
 		; next zone
-		move.w	#bytes_to_word(LevelID_LZ,ACT_4),d0
+		move.w	#makeWord(LevelID_LZ,ACT_4),d0
 		jmp	(StartNewLevel).w
 ; ---------------------------------------------------------------------------
 

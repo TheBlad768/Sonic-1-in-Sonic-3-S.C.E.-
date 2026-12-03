@@ -69,8 +69,8 @@ TitleScreen:
 
 		; load text palette
 		lea	(Target_palette_line_1+4).w,a1
-		move.l	#words_to_long($822,$A44),(a1)+
-		move.l	#words_to_long($C66,$E88),(a1)+
+		move.l	#makeLong($822,$A44),(a1)+
+		move.l	#makeLong($C66,$E88),(a1)+
 		move.w	#cWhite,(a1)
 
 		; set
@@ -184,7 +184,7 @@ TitleScreen:
 		; create "TM" object
 		lea	(Breathing_bubbles+code_addr).w,a1
 		move.l	#Map_TTM,mappings_addr(a1)
-		move.b	#setBit(render_flags.static_mappings),render_flags(a1)		; set static mapping
+		move.b	#bit2mask(render_flags.static_mappings),render_flags(a1)	; set static mapping
 		move.w	#$178,x_pos(a1)
 		move.w	#$F8,y_pos(a1)
 		move.l	#Draw_Sprite,code_addr(a1)
@@ -356,9 +356,9 @@ TitleScreen:
 ; ---------------------------------------------------------------------------
 
 DemoLevels:
-		dc.w bytes_to_word(LevelID_GHZ,ACT_1)	; Green Hill Zone Act 1
-		dc.w bytes_to_word(LevelID_MZ,ACT_1)	; Marble Zone Act 1
-		dc.w bytes_to_word(LevelID_SYZ,ACT_1)	; Spring Yard Zone Act 1
+		dc.w makeWord(LevelID_GHZ,ACT_1)	; Green Hill Zone Act 1
+		dc.w makeWord(LevelID_MZ,ACT_1)		; Marble Zone Act 1
+		dc.w makeWord(LevelID_SYZ,ACT_1)	; Spring Yard Zone Act 1
 		dc.w -1					; Special Stage 1
 DemoLevels_end
 
@@ -376,7 +376,7 @@ Obj_TitleSonic:
 		move.l	#Map_TSon,mappings_addr(a0)
 
 		; set priority and art_tile
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		priority_2, \
 			make_art_tile($300,1,FALSE) \
 		),priority(a0)
@@ -397,7 +397,7 @@ Obj_TitleSonic:
 		; height/frame, bit 3(parent flag) + priority
 		move.b	#( \
 			$A0 + \
-				setBit(3) + \
+				bit2mask(3) + \
 			1 \
 		),subtype.byte(a1)
 
@@ -576,7 +576,7 @@ Title_DrawVIcon:
 		bne.s	.skip
 
 		; icon
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 			make_art_tile($53B,0,FALSE), \
 			make_art_tile($53C,0,FALSE) \
 		),d3

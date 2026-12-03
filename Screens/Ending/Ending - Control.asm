@@ -34,7 +34,7 @@ End_MoveSonic:
 		bhs.s	.return								; if not, branch
 		addq.b	#2,(a0)								; next routine
 		st	(a3)								; set ctrl locked
-		move.w	#bytes_to_word(btnR,0),(a2)					; set ctrl logical
+		move.w	#makeWord(btnR,0),(a2)						; set ctrl logical
 
 .return
 		rts
@@ -52,12 +52,12 @@ End_MoveSonic:
 
 .p11
 		move.w	(Camera_min_X_pos).w,d0
-		move.w	#bytes_to_word(btnL,0),d1
+		move.w	#makeWord(btnL,0),d1
 		add.w	d2,d0
 		sub.w	x_pos(a1),d0
 		beq.s	.done
 		blo.s	.setlog
-		move.w	#bytes_to_word(btnR,0),d1
+		move.w	#makeWord(btnR,0),d1
 
 .setlog
 		move.w	d1,(a2)
@@ -72,15 +72,15 @@ End_MoveSonic:
 
 		; lock controls and disable object interaction
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a1)
 
 		; p2
-		move.w	#bytes_to_word(AniIDSonAni_Wait,AniIDSonAni_Walk),anim(a1)	; use "standing" animation and reset animate
+		move.w	#makeWord(AniIDSonAni_Wait,AniIDSonAni_Walk),anim(a1)		; use "standing" animation and reset animate
 		cmpi.b	#ChaosEmeralds_Count,(Chaos_emerald_count).w			; do you have all the emeralds?
 		bne.s	.nonoemrd							; if not, branch
-		move.w	#bytes_to_word(AniIDSonAni_LookUp,AniIDSonAni_Walk),anim(a1)	; use "look up" animation and reset animate
+		move.w	#makeWord(AniIDSonAni_LookUp,AniIDSonAni_Walk),anim(a1)		; use "look up" animation and reset animate
 
 .nonoemrd
 		tst.b	d5								; is player 1?
@@ -88,7 +88,7 @@ End_MoveSonic:
 
 		; p1
 		move.b	#3,anim_frame_timer(a1)
-		move.w	#bytes_to_word(AniIDSonAni_Wait,AniIDSonAni_Wait),anim(a1)	; use "standing" animation and not reset animate
+		move.w	#makeWord(AniIDSonAni_Wait,AniIDSonAni_Wait),anim(a1)		; use "standing" animation and not reset animate
 
 		; set frame
 		moveq	#0,d0

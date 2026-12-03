@@ -90,8 +90,8 @@ Obj_SpikePole:
 ; init
 ObjDat_SpikePole:	subObjMainData \
 				Obj_SpikePole.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.multi_sprite), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.multi_sprite), \
 				0, 16, (16*8), 3, $3B0, 2, FALSE, Map_SpikePole
 ; ---------------------------------------------------------------------------
 

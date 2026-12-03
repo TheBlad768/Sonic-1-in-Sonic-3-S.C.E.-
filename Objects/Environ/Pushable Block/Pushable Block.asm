@@ -46,9 +46,9 @@ Obj_PushableBlock:
 
 .notLZ
 		move.w	d0,art_tile(a0)
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(32/2,32/2,priority_3),height_pixels(a0)	; set height, width and priority
-		move.w	#bytes_to_word(30/2,32/2),y_radius(a0)				; set y_radius and x_radius
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(32/2,32/2,priority_3),height_pixels(a0)		; set height, width and priority
+		move.w	#makeWord(30/2,32/2),y_radius(a0)				; set y_radius and x_radius
 		move.w	x_pos(a0),pushableblock.origX(a0)
 		move.w	y_pos(a0),pushableblock.origY(a0)
 		move.l	#PushableBlock_MovePush,wait_addr(a0)
@@ -94,7 +94,7 @@ Obj_PushableBlock:
 		jsr	(SolidObjectFull).w
 
 		; check act
-		cmpi.w	#bytes_to_word(LevelID_MZ,ACT_1),(Current_zone_and_act).w	; is the level MZ act 1?
+		cmpi.w	#makeWord(LevelID_MZ,ACT_1),(Current_zone_and_act).w		; is the level MZ act 1?
 		bne.s	.draw								; if not, branch
 
 		; clr bit
@@ -270,7 +270,7 @@ PushableBlock_Floating:									; floating block on lava
 PushableBlock_ChkLava:
 
 		; check act
-		cmpi.w	#bytes_to_word(LevelID_MZ,ACT_2),(Current_zone_and_act).w	; is the level MZ act 2?
+		cmpi.w	#makeWord(LevelID_MZ,ACT_2),(Current_zone_and_act).w		; is the level MZ act 2?
 		bne.s	.notact2							; if not, branch
 
 		; start
@@ -289,7 +289,7 @@ PushableBlock_ChkLava:
 .notact2
 
 		; check act
-		cmpi.w	#bytes_to_word(LevelID_MZ,ACT_3),(Current_zone_and_act).w	; is the level MZ act 3?
+		cmpi.w	#makeWord(LevelID_MZ,ACT_3),(Current_zone_and_act).w		; is the level MZ act 3?
 		bne.s	.return								; if not, branch
 
 		; start

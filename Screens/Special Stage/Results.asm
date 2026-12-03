@@ -213,7 +213,7 @@ SpecialStageResults_Load:
 		move.w	(a2)+,y_pos(a1)
 		move.b	(a2)+,mapping_frame(a1)
 		move.b	(a2)+,width_pixels(a1)
-		move.b	#setBit(render_flags.multi_sprite),render_flags(a1)
+		move.b	#bit2mask(render_flags.multi_sprite),render_flags(a1)
 		move.l	#Map_Results,mappings_addr(a1)
 		move.w	#make_art_tile($500,0,FALSE),art_tile(a1)
 		move.w	a0,parent2(a1)

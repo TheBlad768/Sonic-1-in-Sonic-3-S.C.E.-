@@ -27,7 +27,7 @@ GetDemoPtr:
 		move.b	(a0)+,(Demo_hold_counter).w
 		move.l	a0,(Demo_data_addr).w						; save DemoDat+1
 		clr.b	(Demo_hold_buttons).w
-		move.w	#bytes_to_word(button_start_mask,0),d0
+		move.w	#makeWord(button_start_mask,0),d0
 		move.w	d0,(Ctrl_1).w
 		move.w	d0,(Ctrl_2).w
 		st	(Demo_start_button).w
@@ -77,7 +77,7 @@ Demo_PlayRecord:
 		eor.b	d0,d1
 		and.b	d0,d1
 		move.b	d1,(Ctrl_1_pressed).w
-		move.w	#bytes_to_word(button_start_mask,button_start_mask),d0
+		move.w	#makeWord(button_start_mask,button_start_mask),d0
 		and.w	d0,(Ctrl_2).w
 		move.l	a0,(Demo_data_addr).w
 

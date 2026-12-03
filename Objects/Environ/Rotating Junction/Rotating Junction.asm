@@ -87,7 +87,7 @@ Obj_Junction:
 		move.b	#AniIDSonAni_Roll,anim(a1)					; make Sonic use "rolling" animation
 		clr.l	x_vel(a1)
 		move.w	#$800,ground_vel(a1)
-		move.b	#setBit(object_control.lock_control),object_control(a1)		; lock controls
+		move.b	#bit2mask(object_control.lock_control),object_control(a1)	; lock controls
 		bclr	#status.player.pushing,status(a1)				; clear character push bit
 
 	if PlayerRollJumpLock
@@ -124,10 +124,10 @@ Obj_Junction:
 .setrelease
 		cmp.b	junction.save_frame(a0),d0
 		beq.s	Jun_ChgPos							; don't release
-		move.l	#words_to_long(0,$800),x_vel(a1)				; x_vel + y_vel
+		move.l	#makeLong(0,$800),x_vel(a1)					; x_vel + y_vel
 		cmpi.b	#4,d0
 		beq.s	.isdown
-		move.l	#words_to_long($800,$800),x_vel(a1)				; x_vel + y_vel
+		move.l	#makeLong($800,$800),x_vel(a1)					; x_vel + y_vel
 
 .isdown
 		clr.b	object_control(a1)						; unlock controls
@@ -214,8 +214,8 @@ Jun_ChkSwitch:
 ; init
 ObjDat_Junction:	subObjMainData \
 				Obj_Junction.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.multi_sprite), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.multi_sprite), \
 				0, 112, 112, 4, $31B, 2, FALSE, Map_Jun
 ; ---------------------------------------------------------------------------
 

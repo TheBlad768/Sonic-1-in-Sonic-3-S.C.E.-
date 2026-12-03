@@ -26,7 +26,7 @@ Obj_Saw:
 		cmpi.b	#3,subtype.byte(a0)						; is object a ground saw?
 		bhs.s	.action								; if yes, branch
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set saw collision type
-		move.w	#bytes_to_word(48/2,48/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(48/2,48/2),collision_height(a0)			; set height and width collision
 
 .action
 		moveq	#7,d0
@@ -134,7 +134,7 @@ Saw_TypeIndex: offsetTable
 		st	saw.flag(a0)
 		move.w	#$600,x_vel(a0)							; move object to the right
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set saw collision type
-		move.w	#bytes_to_word(48/2,48/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(48/2,48/2),collision_height(a0)			; set height and width collision
 		move.b	#2,mapping_frame(a0)
 		sfx	sfx_Saw								; play saw sound
 
@@ -180,7 +180,7 @@ Saw_TypeIndex: offsetTable
 		st	saw.flag(a0)
 		move.w	#-$600,x_vel(a0)						; move object to the left
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set saw collision type
-		move.w	#bytes_to_word(48/2,48/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(48/2,48/2),collision_height(a0)			; set height and width collision
 		move.b	#2,mapping_frame(a0)
 		sfx	sfx_Saw								; play saw sound
 
@@ -207,7 +207,7 @@ Saw_TypeIndex: offsetTable
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_Saw:	subObjMainData Obj_Saw.action, setBit(render_flags.level), 0, 64, 64, 4, $3A4, 2, FALSE, Map_Saw
+ObjDat_Saw:	subObjMainData Obj_Saw.action, bit2mask(render_flags.level), 0, 64, 64, 4, $3A4, 2, FALSE, Map_Saw
 ; ---------------------------------------------------------------------------
 
 		; mappings

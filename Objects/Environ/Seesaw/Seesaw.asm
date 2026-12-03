@@ -19,8 +19,8 @@ Obj_Seesaw:
 		; init
 		move.l	#Map_Seesaw,mappings_addr(a0)
 		move.w	#make_art_tile($37A,0,FALSE),art_tile(a0)
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(96/2,96/2,priority_3),height_pixels(a0)	; set height, width and priority
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(96/2,96/2,priority_3),height_pixels(a0)		; set height, width and priority
 		move.w	x_pos(a0),seesaw.origX(a0)
 		move.l	#.main,code_addr(a0)
 
@@ -213,13 +213,13 @@ Obj_Seesaw_SpikeBall:
 		neg.b	d0
 
 .loc_117FC
-		move.l	#words_to_long(-$114,-$818),d1					; x_vel + y_vel
+		move.l	#makeLong(-$114,-$818),d1					; x_vel + y_vel
 		cmpi.b	#1,d0
 		beq.s	.loc_11822
-		move.l	#words_to_long(-$CC,-$AF0),d1					; x_vel + y_vel
+		move.l	#makeLong(-$CC,-$AF0),d1					; x_vel + y_vel
 		cmpi.w	#$A00,seesaw.speed(a1)
 		blt.s	.loc_11822
-		move.l	#words_to_long(-$A0,-$E00),d1					; x_vel + y_vel
+		move.l	#makeLong(-$A0,-$E00),d1					; x_vel + y_vel
 
 .loc_11822
 		move.l	d1,x_vel(a0)

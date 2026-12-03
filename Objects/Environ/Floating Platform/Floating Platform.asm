@@ -34,8 +34,8 @@ Obj_FloatingPlatform:
 
 .notSLZ
 		move.l	d0,mappings_addr(a0)
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(34/2,64/2,priority_4),height_pixels(a0)	; set height, width and priority
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(34/2,64/2,priority_4),height_pixels(a0)		; set height, width and priority
 		move.w	x_pos(a0),floatingplatform.origX(a0)
 		move.w	y_pos(a0),floatingplatform.origY(a0)
 		move.w	#$80+320+$40+$80,floatingplatform.rangeX(a0)			; out_of_xrange

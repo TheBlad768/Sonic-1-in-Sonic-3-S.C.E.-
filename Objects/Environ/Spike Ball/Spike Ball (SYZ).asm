@@ -18,7 +18,7 @@ Obj_SpikeBall_SYZ:
 		movem.l	ObjDat_SpikeBall_SYZ(pc),d0-d3					; copy data to d0-d3
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set spike ball collision type
-		move.w	#bytes_to_word(8/2,8/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(8/2,8/2),collision_height(a0)				; set height and width collision
 
 		; subtype
 		moveq	#signextendB($F0),d1						; read only the 1st digit
@@ -30,8 +30,8 @@ Obj_SpikeBall_SYZ:
 		ror.b	#2,d0
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		)<<6,d0
 
 		move.b	d0,circular_angle(a0)
@@ -98,8 +98,8 @@ Obj_SpikeBall_SYZ_Child:
 ; init
 ObjDat_SpikeBall_SYZ:	subObjMainData \
 				Obj_SpikeBall_SYZ.main, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.static_mappings), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.static_mappings), \
 				0, 16, 16, 4, $3BA, 0, FALSE, Map_SpikeBall_SYZ
 ; ---------------------------------------------------------------------------
 

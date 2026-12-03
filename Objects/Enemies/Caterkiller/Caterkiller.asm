@@ -21,14 +21,14 @@ Obj_Caterkiller:
 		lea	ObjDat_Caterkiller(pc),a1
 		jsr	(SetUp_ObjAttributes).w
 		clr.b	routine(a0)
-		move.w	#bytes_to_word(14/2,16/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(14/2,16/2),y_radius(a0)				; set y_radius and x_radius
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		),render_flags(a0)
 
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		move.b	render_flags(a0),status(a0)
 		move.l	#.checkfall,code_addr(a0)
 
@@ -223,7 +223,7 @@ Obj_Caterkiller_BodySegments:
 		movea.w	parent4(a0),a1							; head address
 		move.b	status(a1),status(a0)
 		move.b	status(a1),render_flags(a0)
-		move.w	#bytes_to_word(14/2,16/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(14/2,16/2),y_radius(a0)				; set y_radius and x_radius
 		move.l	#Cat_BodySeg1,code_addr(a0)
 		cmpi.b	#4,subtype.byte(a0)
 		bne.s	Cat_BodySeg1

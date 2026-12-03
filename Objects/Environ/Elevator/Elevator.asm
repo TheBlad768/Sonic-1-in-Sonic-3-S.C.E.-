@@ -78,10 +78,10 @@ Obj_Elevator:
 
 		; init
 		move.l	#Map_Elevator,mappings_addr(a0)
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 
 		; set priority and art_tile
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		priority_4, \
 			make_art_tile(0,2,FALSE) \
 		),priority(a0)

@@ -165,7 +165,7 @@ Obj_LargeGrassPlatform:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_LargeGrassPlatform:	subObjMainData Obj_LargeGrassPlatform.action, setBit(render_flags.level), 0, 128, 0, 5, 0, 2, FALSE, Map_LargeGrassPlatform
+ObjDat_LargeGrassPlatform:	subObjMainData Obj_LargeGrassPlatform.action, bit2mask(render_flags.level), 0, 128, 0, 5, 0, 2, FALSE, Map_LargeGrassPlatform
 ; ---------------------------------------------------------------------------
 
 		; data

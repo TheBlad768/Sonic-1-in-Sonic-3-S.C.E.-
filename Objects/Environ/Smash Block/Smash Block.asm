@@ -89,7 +89,7 @@ Obj_SmashBlock:
 
 .setroll
 		bset	#status.player.rolling,status(a1)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a1)
 		move.w	#-$300,y_vel(a1)
 
@@ -168,7 +168,7 @@ Smab_Speeds:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_SmashBlock:	subObjMainData Obj_SmashBlock.solid, setBit(render_flags.level), 0, 32, 32, 5, $562, 2, FALSE, Map_SmashBlock
+ObjDat_SmashBlock:	subObjMainData Obj_SmashBlock.solid, bit2mask(render_flags.level), 0, 32, 32, 5, $562, 2, FALSE, Map_SmashBlock
 ; ---------------------------------------------------------------------------
 
 		; mappings

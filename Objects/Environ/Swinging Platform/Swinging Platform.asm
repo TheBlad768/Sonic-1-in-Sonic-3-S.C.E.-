@@ -26,8 +26,8 @@ Obj_SwingingPlatform:
 		move.w	#make_art_tile($31A,0,FALSE),d0
 
 .notMZ
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(16/2,48/2,priority_4),height_pixels(a0)	; set height, width and priority
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(16/2,48/2,priority_4),height_pixels(a0)		; set height, width and priority
 		move.w	x_pos(a0),swingingplatform.origX(a0)
 		move.w	y_pos(a0),swingingplatform.origY(a0)
 
@@ -36,9 +36,9 @@ Obj_SwingingPlatform:
 		bne.s	.notSLZ								; if not, branch
 		move.l	#Map_SwingingPlatform_SLZ,d1
 		move.w	#make_art_tile($3A6,2,FALSE),d0
-		move.w	#bytes_to_word(32/2,64/2),height_pixels(a0)			; set height and width
+		move.w	#makeWord(32/2,64/2),height_pixels(a0)				; set height and width
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set swinging spike platform collision type
-		move.w	#bytes_to_word(16/2,64/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,64/2),collision_height(a0)			; set height and width collision
 
 .notSLZ
 
@@ -47,9 +47,9 @@ Obj_SwingingPlatform:
 		bne.s	.notSBZ								; if not, branch
 		move.l	#Map_SwingingPlatform_SBZ,d1
 		move.w	#make_art_tile($448,0,FALSE),d0
-		move.w	#bytes_to_word(48/2,48/2),height_pixels(a0)			; set height and width
+		move.w	#makeWord(48/2,48/2),height_pixels(a0)				; set height and width
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set swinging spike collision type
-		move.w	#bytes_to_word(32/2,32/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(32/2,32/2),collision_height(a0)			; set height and width collision
 
 .notSBZ
 		move.w	d0,art_tile(a0)
@@ -61,7 +61,7 @@ Obj_SwingingPlatform:
 		move.l	#Draw_Sprite,code_addr(a1)
 		move.l	mappings_addr(a0),mappings_addr(a1)
 		move.w	art_tile(a0),art_tile(a1)
-		moveq	#setBit(render_flags.multi_sprite),d0				; set multi-draw flag
+		moveq	#bit2mask(render_flags.multi_sprite),d0				; set multi-draw flag
 		or.b	render_flags(a0),d0
 		move.b	d0,render_flags(a1)
 		move.w	#priority_5,priority(a1)

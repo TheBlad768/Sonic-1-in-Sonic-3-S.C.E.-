@@ -355,7 +355,7 @@ BossFinal_Defeated:
 		move.w	d0,y_pos(a0)
 		move.l	#.defeatedfloor,code_addr(a0)
 		move.b	#5,anim(a0)							; set run anim
-		move.l	#words_to_long($100,-$100),x_vel(a0)				; x_vel + y_vel
+		move.l	#makeLong($100,-$100),x_vel(a0)					; x_vel + y_vel
 		move.w	#priority_5,priority(a0)
 
 .defeatedfloor
@@ -402,7 +402,7 @@ BossFinal_Defeated:
 		blo.s	.draw
 		move.l	#.defeatedfallrs,code_addr(a0)
 		move.b	#6,anim(a0)							; set jump anim
-		move.l	#words_to_long($240,-$4C0),x_vel(a0)				; x_vel + y_vel
+		move.l	#makeLong($240,-$4C0),x_vel(a0)					; x_vel + y_vel
 
 .defeatedfallrs
 
@@ -539,10 +539,10 @@ Obj_BossFinal_RobotnikShip:
 		cmp.w	y_pos(a0),d0
 		blo.s	.move
 		move.w	d0,y_pos(a0)
-		move.l	#words_to_long($180,-$18),x_vel(a0)				; x_vel + y_vel
+		move.l	#makeLong($180,-$18),x_vel(a0)					; x_vel + y_vel
 		move.l	#.checktouch,code_addr(a0)
 		move.b	#collision_type.npc.touch,collision_type(a0)			; set ship collision type
-		move.w	#bytes_to_word(48/2,48/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(48/2,48/2),collision_height(a0)			; set height and width collision
 
 .checktouch
 		tst.b	collision_property(a0)
@@ -655,9 +655,9 @@ Obj_BossFinal_CheckPlayers:
 		bne.s	.chkpxcam							; if yes, branch
 		clr.w	ground_vel(a1)							; clear ground velocity
 		st	(a3)								; set ctrl locked
-		move.w	#bytes_to_word(btnUp,0),(a2)					; set ctrl logical
+		move.w	#makeWord(btnUp,0),(a2)						; set ctrl logical
 		movea.w	parent3(a0),a4							; load robotnik ship address
-		btst	#status.npc.defeated,status(a4)							; is boss defeated?
+		btst	#status.npc.defeated,status(a4)					; is boss defeated?
 		beq.s	.chkpxcam							; if not, branch
 		clr.w	(a2)								; clear ctrl logical
 

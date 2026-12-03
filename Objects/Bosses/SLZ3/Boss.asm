@@ -233,7 +233,7 @@ BossSpikeBall_Defeated:
 
 .notfree3
 		bset	#render_flags.x_flip,render_flags(a0)
-		move.l	#words_to_long($400,0),x_vel(a0)
+		move.l	#makeLong($400,0),x_vel(a0)
 
 		; return
 		move.l	#SLZ3_Resize.after_boss,(Level_data_addr_RAM.Resize).w
@@ -414,13 +414,13 @@ Obj_BossSpikeBall_SpikeBall:
 		neg.b	d0
 
 .loc_18DDA
-		move.l	#words_to_long(-$114,-$818),d1					; x_vel + y_vel
+		move.l	#makeLong(-$114,-$818),d1					; x_vel + y_vel
 		cmpi.b	#1,d0
 		beq.s	.loc_18E00
-		move.l	#words_to_long(-$F4,-$960),d1					; x_vel + y_vel
+		move.l	#makeLong(-$F4,-$960),d1					; x_vel + y_vel
 		cmpi.w	#$9C0,seesaw.speed(a1)
 		blt.s	.loc_18E00
-		move.l	#words_to_long(-$80,-$A20),d1					; x_vel + y_vel
+		move.l	#makeLong(-$80,-$A20),d1					; x_vel + y_vel
 
 .loc_18E00
 		move.l	d1,x_vel(a0)
@@ -498,8 +498,8 @@ Obj_BossSpikeBall_SpikeBall:
 
 		; check touch and defeated
 		moveq	#signextendB( \
-			setBit(status.npc.touch) | \
-			setBit(status.npc.defeated) \
+			bit2mask(status.npc.touch) | \
+			bit2mask(status.npc.defeated) \
 		),d0
 
 		and.b	status(a1),d0							; boss get hit or defeated?

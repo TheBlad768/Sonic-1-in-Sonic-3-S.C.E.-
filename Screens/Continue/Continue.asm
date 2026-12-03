@@ -16,16 +16,16 @@ Continue.countdown_update				ds.b 1
 ; ---------------------------------------------------------------------------
 
 Continue_VDP:
-		dc.w $8004								; disable HInt, HV counter, 8-color mode
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8300+(VRAM_Plane_B_Name_Table>>10)				; set window nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $8700+(0<<4)							; set background color (line 0; color 0)
-		dc.w $8B00								; full-screen horizontal and vertical scrolling
-		dc.w $8C81								; set 40cell screen size, no interlacing, no s/h
-		dc.w $9001								; 64x32 cell nametable area
-		dc.w $9100								; set window H position at default
-		dc.w $9200								; set window V position at default
+		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regBGColor(0,0)							; set background color (line 0; color 0)
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_FULL)			; full-screen horizontal and vertical scrolling
+		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
+		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
+		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
+		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
 		dc.w 0									; end marker
 
 ; =============== S U B R O U T I N E =======================================
@@ -97,7 +97,7 @@ ContinueScreen:
 		lea	Credits_TextCONTINUE(pc),a1
 
 		; VRAM shift (font pos in VRAM) ; large and small font
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		make_art_tile($347,2,TRUE), \
 		make_art_tile($347,2,TRUE) \
 		),d5
@@ -290,7 +290,7 @@ Obj_Continue_SonicWTails:
 
 .setrun
 		move.l	#.waitrun,code_addr(a0)
-		move.w	#bytes_to_word(0,1),anim(a0)
+		move.w	#makeWord(0,1),anim(a0)
 		move.w	#$600,ground_vel(a0)
 		move.w	#(1<<4)-1,wait_timer(a0)					; set wait
 		bra.s	.draw
@@ -435,14 +435,14 @@ Obj_Continue_TailsWSonic:
 		move.l	#Map_Tails,mappings_addr(a0)
 
 		; set priority and art_tile
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		priority_5, \
 			make_art_tile(ArtTile_Player_2,0,FALSE) \
 		),priority(a0)
 
 		clr.b	(Player_prev_frame_P2).w
-		move.w	#bytes_to_word(5,0),anim(a0)					; set anim and prev_anim
-		move.w	#bytes_to_word($AD,0),mapping_frame(a0)				; set frame and clear anim_frame
+		move.w	#makeWord(5,0),anim(a0)						; set anim and prev_anim
+		move.w	#makeWord($AD,0),mapping_frame(a0)				; set frame and clear anim_frame
 		move.w	#$28-1,wait_timer(a0)						; set wait
 		bra.s	.anim
 ; ---------------------------------------------------------------------------
@@ -916,7 +916,7 @@ Continue_LoadNumbers:
 		swap	d1
 		move.w	d2,d1
 		addq.w	#1,d1								; next tile
-		move.w	#$8F80,VDP_control_port-VDP_control_port(a5)			; VRAM increment at $80 bytes (draw tiles vertically)
+		move.w	#regAutoIncr($80),VDP_control_port-VDP_control_port(a5)		; VRAM increment at $80 bytes (draw tiles vertically)
 
 		; row increment value
 		move.l	#vdpCommDelta( \
@@ -932,7 +932,7 @@ Continue_LoadNumbers:
 		move.l	d1,VDP_data_port-VDP_data_port(a6)				; right number
 
 		; exit
-		move.w	#$8F02,VDP_control_port-VDP_control_port(a5)			; VRAM increment at 2 bytes (draw tiles horizontally)
+		move.w	#regAutoIncr(2),VDP_control_port-VDP_control_port(a5)		; VRAM increment at 2 bytes (draw tiles horizontally)
 
 .return
 		rts

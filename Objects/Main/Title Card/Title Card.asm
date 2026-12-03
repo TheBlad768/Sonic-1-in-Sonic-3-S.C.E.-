@@ -39,7 +39,7 @@ Obj_TitleCard:
 		movea.l	TitleCardAct_Index(pc,d0.w),a1
 
 		; check
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_4),(Current_zone_and_act).w	; is level Labyrinth Zone 4?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_4),(Current_zone_and_act).w		; is level Labyrinth Zone 4?
 		bne.s	.notSBZ03							; if not, branch
 		lea	(ArtKosPlusM_TitleCardNum3).l,a1
 
@@ -73,7 +73,7 @@ Obj_TitleCard:
 		move.b	(a2)+,width_pixels(a1)
 		move.w	(a2)+,d2
 		move.b	d2,titlecard.queue_id(a1)					; place in exit queue
-		move.b	#setBit(render_flags.multi_sprite),render_flags(a1)
+		move.b	#bit2mask(render_flags.multi_sprite),render_flags(a1)
 		move.l	#Map_TitleCard,mappings_addr(a1)
 		move.w	#make_art_tile($500,0,FALSE),art_tile(a1)
 		move.w	a0,parent2(a1)
@@ -225,12 +225,12 @@ Obj_TitleCardRedBanner:
 
 Obj_TitleCardName:
 		move.b	(Current_zone).w,d0
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_4),(Current_zone_and_act).w	; is level Labyrinth Zone 4?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_4),(Current_zone_and_act).w		; is level Labyrinth Zone 4?
 		bne.s	.notSBZ3							; if not, branch
 		addq.b	#2,d0								; set "SBZ"
 
 .notSBZ3
-		cmpi.w	#bytes_to_word(LevelID_SBZ,ACT_3),(Current_zone_and_act).w	; is level Scrap Brain Zone 3?
+		cmpi.w	#makeWord(LevelID_SBZ,ACT_3),(Current_zone_and_act).w		; is level Scrap Brain Zone 3?
 		bne.s	.notFZ								; if not, branch
 		addq.b	#1,d0								; set "Final"
 
@@ -290,7 +290,7 @@ Obj_TitleCardAct:
 		move.l	#Obj_TitleCardElement,code_addr(a0)
 
 		; check
-		cmpi.w	#bytes_to_word(LevelID_SBZ,ACT_3),(Current_zone_and_act).w	; is level Final Zone?
+		cmpi.w	#makeWord(LevelID_SBZ,ACT_3),(Current_zone_and_act).w		; is level Final Zone?
 		bne.s	Obj_TitleCardElement						; if not, branch
 
 		; remove a number of the act, if not needed
@@ -349,12 +349,12 @@ TitleCard_LoadLetters:
 		adda.w	(a1,d0.w),a1
 
 		; check level
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_4),(Current_zone_and_act).w	; is level Labyrinth Zone 4?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_4),(Current_zone_and_act).w		; is level Labyrinth Zone 4?
 		bne.s	.notSBZ3							; if not, branch
 		lea	VRAM_TitleCard_SBZ(pc),a1
 
 .notSBZ3
-		cmpi.w	#bytes_to_word(LevelID_SBZ,ACT_3),(Current_zone_and_act).w
+		cmpi.w	#makeWord(LevelID_SBZ,ACT_3),(Current_zone_and_act).w
 		bne.s	.main
 		lea	VRAM_TitleCard_FZ(pc),a1
 

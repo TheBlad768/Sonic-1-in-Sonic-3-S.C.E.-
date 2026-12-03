@@ -63,11 +63,11 @@ Knuckles_Index: offsetTable
 
 Knuckles_Init:										; Routine 0
 		addq.b	#2,routine(a0)							; => Knuckles_Control
-		move.w	#bytes_to_word(38/2,18/2),y_radius(a0)				; set y_radius and x_radius ; this sets Knuckles's collision height (2*pixels)
+		move.w	#makeWord(38/2,18/2),y_radius(a0)				; set y_radius and x_radius ; this sets Knuckles's collision height (2*pixels)
 		move.w	y_radius(a0),default_y_radius(a0)				; set default_y_radius and default_x_radius
 		move.l	#Map_Knuckles,mappings_addr(a0)
-		move.l	#bytes_word_to_long(48/2,48/2,priority_2),height_pixels(a0)	; set height, width and priority
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(48/2,48/2,priority_2),height_pixels(a0)		; set height, width and priority
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		move.b	#PlayerID_Knuckles,character_id(a0)
 		move.w	#$600,Max_speed-Max_speed(a4)
 		move.w	#$C,Acceleration-Max_speed(a4)
@@ -77,7 +77,7 @@ Knuckles_Init:										; Routine 0
 
 		; only happens when not starting at a checkpoint:
 		move.w	#make_art_tile(ArtTile_Player_1,0,FALSE),art_tile(a0)
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a0)
+		move.w	#makeWord($C,$D),top_solid_bit(a0)
 
 		cmpi.b	#2,(Special_bonus_entry_flag).w
 		beq.s	Knuckles_Init_Continued
@@ -140,8 +140,8 @@ loc_165BE:
 		movem.l	a4-a6,-(sp)
 
 		moveq	#signextendB( \
-			setBit(status.player.in_air) | \
-			setBit(status.player.rolling) \
+			bit2mask(status.player.in_air) | \
+			bit2mask(status.player.rolling) \
 		),d0
 
 		and.b	status(a0),d0
@@ -174,7 +174,7 @@ loc_165D8:
 		bsr.w	Knuckles_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.plc								; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
 
 .plc
 		bsr.w	Knuckles_Load_PLC
@@ -182,8 +182,8 @@ loc_165D8:
 .touch
 
 		moveq	#signextendB( \
-			setBit(object_control.ignore_touch) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.ignore_touch) | \
+			bit2mask(object_control.no_interaction) \
 		),d0
 
 		and.b	object_control(a0),d0
@@ -300,7 +300,7 @@ Knuckles_InWater:
 		asr.w	y_vel(a0)
 		asr.w	y_vel(a0)
 		beq.s	locret_166F4
-		move.w	#bytes_to_word(1,0),anim(a6)					; splash animation, write 1 to anim and clear prev_anim
+		move.w	#makeWord(1,0),anim(a6)						; splash animation, write 1 to anim and clear prev_anim
 		sfx	sfx_Splash,1							; splash sound
 ; ---------------------------------------------------------------------------
 
@@ -336,7 +336,7 @@ loc_167C4:
 		beq.w	locret_166F4							; if so, branch
 		tst.w	y_vel(a0)
 		beq.w	locret_166F4
-		move.w	#bytes_to_word(1,0),anim(a6)					; splash animation, write 1 to anim and clear prev_anim
+		move.w	#makeWord(1,0),anim(a6)						; splash animation, write 1 to anim and clear prev_anim
 		cmpi.w	#-$1000,y_vel(a0)
 		bgt.s	loc_167EA
 		move.w	#-$1000,y_vel(a0)
@@ -1123,7 +1123,7 @@ Knuckles_Wall_Climb:
 		beq.s	.hasNotJumped
 
 		; Knuckles has jumped off the wall.
-		move.l	#words_to_long($400,-$380),x_vel(a0)				; x_vel and y_vel
+		move.l	#makeLong($400,-$380),x_vel(a0)					; x_vel and y_vel
 
 		bchg	#status.player.x_flip,status(a0)
 		bne.s	.goingRight
@@ -1132,7 +1132,7 @@ Knuckles_Wall_Climb:
 .goingRight
 		bset	#status.player.in_air,status(a0)
 		move.b	#1,jumping(a0)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a0)
 		bset	#status.player.rolling,status(a0)
 		clr.b	double_jump_flag(a0)
@@ -1153,7 +1153,7 @@ Knuckles_ClimbUp:
 
 Knuckles_LetGoOfWall:
 		move.b	#2,double_jump_flag(a0)
-		move.w	#bytes_to_word(AniIDKnuxAni_FallFromGlide,AniIDKnuxAni_FallFromGlide),anim(a0)
+		move.w	#makeWord(AniIDKnuxAni_FallFromGlide,AniIDKnuxAni_FallFromGlide),anim(a0)
 		move.b	#$CB,mapping_frame(a0)
 		move.b	#7,anim_frame_timer(a0)
 		move.b	#1,anim_frame(a0)
@@ -1253,7 +1253,7 @@ Knuckles_Climb_Ledge:
 Knuckles_Set_Gliding_Animation:
 		move.b	#$20,anim_frame_timer(a0)
 		clr.b	anim_frame(a0)
-		move.w	#bytes_to_word(AniIDKnuxAni_Gliding,AniIDKnuxAni_Gliding),anim(a0)
+		move.w	#makeWord(AniIDKnuxAni_Gliding,AniIDKnuxAni_Gliding),anim(a0)
 		bclr	#status.player.pushing,status(a0)
 		bclr	#status.player.x_flip,status(a0)
 
@@ -1550,7 +1550,7 @@ loc_171E2:
 		bclr	#status.player.x_flip,status(a0)
 		clr.b	anim_frame_timer(a0)
 		move.b	#4,anim_frame(a0)
-		move.w	#bytes_to_word(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
+		move.w	#makeWord(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
 		bra.w	loc_1731C
 ; ---------------------------------------------------------------------------
 
@@ -1565,7 +1565,7 @@ loc_17210:
 		bset	#status.player.x_flip,status(a0)
 		clr.b	anim_frame_timer(a0)
 		move.b	#4,anim_frame(a0)
-		move.w	#bytes_to_word(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
+		move.w	#makeWord(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
 		bra.w	loc_1731C
 ; ---------------------------------------------------------------------------
 
@@ -1586,7 +1586,7 @@ loc_17256:
 		bclr	#status.player.x_flip,status(a0)
 		clr.b	anim_frame_timer(a0)
 		move.b	#4,anim_frame(a0)
-		move.w	#bytes_to_word(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
+		move.w	#makeWord(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
 		bra.w	loc_1731C
 ; ---------------------------------------------------------------------------
 
@@ -1603,7 +1603,7 @@ loc_1728C:
 		bset	#status.player.x_flip,status(a0)
 		clr.b	anim_frame_timer(a0)
 		move.b	#4,anim_frame(a0)
-		move.w	#bytes_to_word(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
+		move.w	#makeWord(AniIDSonAni_Balance,AniIDSonAni_Balance),anim(a0)
 		bra.s	loc_1731C
 ; ---------------------------------------------------------------------------
 
@@ -2180,7 +2180,7 @@ loc_1775C:
 		bne.s	locret_177E0
 	endif
 
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a0)					; use "jumping" animation
 		bset	#status.player.rolling,status(a0)
 		move.b	y_radius(a0),d0
@@ -2266,7 +2266,7 @@ loc_1786C:
 		bclr	#status.player.rolljumping,status(a0)
 	endif
 
-		move.w	#bytes_to_word(20/2,20/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(20/2,20/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#1,double_jump_flag(a0)
 		addi.w	#$200,y_vel(a0)
 		bpl.s	loc_17898
@@ -2297,8 +2297,8 @@ Knux_Transform:
 		move.w	#(1*60)-1,(Super_frame_count).w
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
 		move.b	#AniIDSupSonAni_Transform,anim(a0)				; enter 'transformation' animation
@@ -2724,7 +2724,7 @@ sub_17D1E:
 		bsr.s	Knuckles_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_17D2C							; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
 
 loc_17D2C:
 		bra.w	Knuckles_Load_PLC
@@ -2749,14 +2749,14 @@ loc_17D58:
 		bmi.s	loc_17DC8
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d1
 
 		and.b	status(a0),d1
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		or.b	d1,render_flags(a0)
@@ -2823,7 +2823,7 @@ loc_17DC8:
 loc_17DEC:
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d2
 
 		and.b	status(a0),d2
@@ -2838,8 +2838,8 @@ loc_17DF8:
 loc_17E00:
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		eor.b	d1,d2
@@ -2903,14 +2903,14 @@ locret_17E82:
 loc_17E84:
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d1
 
 		and.b	status(a0),d1
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		or.b	d1,render_flags(a0)

@@ -21,7 +21,7 @@ Obj_BigSpikeBall:
 		movem.l	ObjDat_BigSpikeBall(pc),d0-d3					; copy data to d0-d3
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set big spike ball collision type
-		move.w	#bytes_to_word(32/2,32/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(32/2,32/2),collision_height(a0)			; set height and width collision
 		move.w	x_pos(a0),bigspikeball.origX(a0)
 		move.w	y_pos(a0),bigspikeball.origY(a0)
 
@@ -35,8 +35,8 @@ Obj_BigSpikeBall:
 		ror.b	#2,d0
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		)<<6,d0
 
 		move.b	d0,angle(a0)
@@ -119,7 +119,7 @@ Obj_BigSpikeBall:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_BigSpikeBall:		subObjMainData Obj_BigSpikeBall.move, setBit(render_flags.level), 0, 48, 48, 4, $396, 0, FALSE, Map_BigSpikeBall
+ObjDat_BigSpikeBall:		subObjMainData Obj_BigSpikeBall.move, bit2mask(render_flags.level), 0, 48, 48, 4, $396, 0, FALSE, Map_BigSpikeBall
 ; ---------------------------------------------------------------------------
 
 		; mappings

@@ -45,8 +45,8 @@ Obj_RunningDisc:
 		ror.b	#2,d0
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		)<<6,d0
 
 		move.b	d0,angle(a0)
@@ -200,8 +200,8 @@ Disc_MovePlayer:
 ; init
 ObjDat_RunningDisc:	subObjMainData \
 				Obj_RunningDisc.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.static_mappings), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.static_mappings), \
 				0, 16, 16, 4, 0, 0, FALSE, Map_RunningDisc
 ; ---------------------------------------------------------------------------
 

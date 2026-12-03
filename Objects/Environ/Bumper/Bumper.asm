@@ -15,7 +15,7 @@ Obj_Bumper:
 		movem.l	ObjDat_Bumper(pc),d0-d3						; copy data to d0-d3
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
 		move.b	#collision_type.npc.double,collision_type(a0)			; set bumper collision type
-		move.w	#bytes_to_word(16/2,16/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,16/2),collision_height(a0)			; set height and width collision
 
 .hit
 		tst.b	collision_property(a0)
@@ -96,7 +96,7 @@ Obj_Bumper:
 		movea.w	d0,a2								; load address into a2
 
 		; check
-		cmpi.b	#10+setBit(respawn_addr.state),(a2)				; has bumper been hit 10 times? (bit 7 = remember flag)
+		cmpi.b	#10+bit2mask(respawn_addr.state),(a2)				; has bumper been hit 10 times? (bit 7 = remember flag)
 		bhs.s	.return								; if yes, Sonic gets no points
 		addq.b	#1,(a2)								; add 1 hit
 
@@ -116,7 +116,7 @@ Obj_Bumper:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_Bumper:		subObjMainData Obj_Bumper.hit, setBit(render_flags.level), 0, 32, 32, 1, $372, 0, FALSE, Map_Bump
+ObjDat_Bumper:		subObjMainData Obj_Bumper.hit, bit2mask(render_flags.level), 0, 32, 32, 1, $372, 0, FALSE, Map_Bump
 ; ---------------------------------------------------------------------------
 
 		; mappings

@@ -59,7 +59,7 @@ BossWater_MoveUp:
 		add.w	(Camera_saved_min_X_pos).w,d1
 		cmp.w	d1,d0
 		blo.s	.return
-		move.l	#words_to_long($60,-$180),x_vel(a0)
+		move.l	#makeLong($60,-$180),x_vel(a0)
 		move.l	#BossWater_MoveRight,wait_addr(a0)
 
 .return
@@ -87,7 +87,7 @@ BossWater_MoveRight:
 
 .loc_17FCA
 		bne.s	.return
-		move.l	#words_to_long($140,-$200),x_vel(a0)
+		move.l	#makeLong($140,-$200),x_vel(a0)
 		move.l	#BossWater_MoveUp2,wait_addr(a0)
 
 .return
@@ -130,7 +130,7 @@ BossWater_MoveSwing:
 		cmp.w	bosswater.origY(a0),d1
 		blt.s	.loc_1804E
 		move.w	d1,bosswater.origY(a0)
-		move.l	#words_to_long($140,-$80),x_vel(a0)
+		move.l	#makeLong($140,-$80),x_vel(a0)
 		tst.b	bosswater.counter(a0)
 		beq.s	.loc_18046
 		asl.w	x_vel(a0)
@@ -253,7 +253,7 @@ BossWater_MoveUp5:
 
 .loc_18136
 		clr.b	bosswater.timer(a0)
-		move.l	#words_to_long($400,-$40),x_vel(a0)
+		move.l	#makeLong($400,-$40),x_vel(a0)
 		move.l	#BossWater_MoveUp6,wait_addr(a0)
 
 .return

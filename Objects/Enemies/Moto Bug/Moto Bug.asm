@@ -17,7 +17,7 @@ Obj_MotoBug:
 		; init
 		lea	ObjDat_MotoBug(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		move.w	#bytes_to_word(28/2,40/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,40/2),y_radius(a0)				; set y_radius and x_radius
 		move.l	#.checkfall,code_addr(a0)
 
 .checkfall

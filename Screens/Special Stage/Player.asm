@@ -87,8 +87,8 @@ SpecialStagePlayer_MapIndex:
 
 SpecialStagePlayer_Init:								; Routine 0
 		addq.b	#2,routine(a0)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius (rolling)
-		move.l	#bytes_word_to_long(48/2,48/2,priority_2),height_pixels(a0)	; set height, width and priority
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius (rolling)
+		move.l	#makeLongBW(48/2,48/2,priority_2),height_pixels(a0)		; set height, width and priority
 
 		; player mode to character id
 		move.w	(Player_mode).w,d0
@@ -117,7 +117,7 @@ SpecialStagePlayer_Init:								; Routine 0
 
 		; init
 		move.w	#make_art_tile($79C,0,FALSE),art_tile(a0)
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		move.b	#AniIDSonAni_Roll,anim(a0)
 		bset	#status.player.rolling,status(a0)
 		bset	#status.player.in_air,status(a0)

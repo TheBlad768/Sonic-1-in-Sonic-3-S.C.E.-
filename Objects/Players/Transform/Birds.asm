@@ -94,14 +94,14 @@ Obj_SuperTailsBirds:
 
 		; update whether the sprite should be upside down
 		andi.b	#~( \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.not_upside_down						; if not, branch
 
 		ori.b	#( \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 .not_upside_down
@@ -416,7 +416,7 @@ SuperTailsBirds_FindTarget:
 ; init
 ObjDat_SuperTailsBirds:		subObjMainData \
 				Obj_SuperTailsBirds.main, \
-					setBit(render_flags.level), \
+					bit2mask(render_flags.level), \
 				0, 16, 16, 1, ArtTile_Player_1, 0, TRUE, Map_SuperTails_Birds
 ; ---------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@ Obj_MarbleBrick:
 		; init
 		movem.l	ObjDat_MarbleBrick(pc),d0-d3					; copy data to d0-d3
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
-		move.w	#bytes_to_word(30/2,30/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(30/2,30/2),y_radius(a0)				; set y_radius and x_radius
 		move.w	y_pos(a0),marblebrick.origY(a0)
 
 .action
@@ -115,8 +115,8 @@ Obj_MarbleBrick:
 ; init
 ObjDat_MarbleBrick:	subObjMainData \
 				Obj_MarbleBrick.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.static_mappings), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.static_mappings), \
 				0, 32, 32, 1, 0, 2, FALSE, Map_MarbleBrick
 ; ---------------------------------------------------------------------------
 

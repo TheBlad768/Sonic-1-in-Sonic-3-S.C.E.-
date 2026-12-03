@@ -165,25 +165,25 @@ TitleLevelSelectScreen:
 ; ---------------------------------------------------------------------------
 
 .index
-		dc.w bytes_to_word(LevelID_GHZ,ACT_1)
-		dc.w bytes_to_word(LevelID_GHZ,ACT_2)
-		dc.w bytes_to_word(LevelID_GHZ,ACT_3)
-		dc.w bytes_to_word(LevelID_MZ,ACT_1)
-		dc.w bytes_to_word(LevelID_MZ,ACT_2)
-		dc.w bytes_to_word(LevelID_MZ,ACT_3)
-		dc.w bytes_to_word(LevelID_SYZ,ACT_1)
-		dc.w bytes_to_word(LevelID_SYZ,ACT_2)
-		dc.w bytes_to_word(LevelID_SYZ,ACT_3)
-		dc.w bytes_to_word(LevelID_LZ,ACT_1)
-		dc.w bytes_to_word(LevelID_LZ,ACT_2)
-		dc.w bytes_to_word(LevelID_LZ,ACT_3)
-		dc.w bytes_to_word(LevelID_SLZ,ACT_1)
-		dc.w bytes_to_word(LevelID_SLZ,ACT_2)
-		dc.w bytes_to_word(LevelID_SLZ,ACT_3)
-		dc.w bytes_to_word(LevelID_SBZ,ACT_1)
-		dc.w bytes_to_word(LevelID_SBZ,ACT_2)
-		dc.w bytes_to_word(LevelID_LZ,ACT_4)
-		dc.w bytes_to_word(LevelID_SBZ,ACT_3)
+		dc.w makeWord(LevelID_GHZ,ACT_1)
+		dc.w makeWord(LevelID_GHZ,ACT_2)
+		dc.w makeWord(LevelID_GHZ,ACT_3)
+		dc.w makeWord(LevelID_MZ,ACT_1)
+		dc.w makeWord(LevelID_MZ,ACT_2)
+		dc.w makeWord(LevelID_MZ,ACT_3)
+		dc.w makeWord(LevelID_SYZ,ACT_1)
+		dc.w makeWord(LevelID_SYZ,ACT_2)
+		dc.w makeWord(LevelID_SYZ,ACT_3)
+		dc.w makeWord(LevelID_LZ,ACT_1)
+		dc.w makeWord(LevelID_LZ,ACT_2)
+		dc.w makeWord(LevelID_LZ,ACT_3)
+		dc.w makeWord(LevelID_SLZ,ACT_1)
+		dc.w makeWord(LevelID_SLZ,ACT_2)
+		dc.w makeWord(LevelID_SLZ,ACT_3)
+		dc.w makeWord(LevelID_SBZ,ACT_1)
+		dc.w makeWord(LevelID_SBZ,ACT_2)
+		dc.w makeWord(LevelID_LZ,ACT_4)
+		dc.w makeWord(LevelID_SBZ,ACT_3)
 
 ; ---------------------------------------------------------------------------
 ; Check vertical line
@@ -315,7 +315,7 @@ TitleLevelSelect_VRAMWrite:
 
 		; copy buffer to VRAM
 		stopZ80
-		dma68kToVDP (TitleLevelSelect.buffer3),VRAM_Plane_B_Name_Table,VRAM_Plane_Table_Size,VRAM	; foreground buffer to VRAM
+		dma68kToVDP TitleLevelSelect.buffer3,VRAM_Plane_B_Name_Table,VRAM_Plane_Table_Size,VRAM		; foreground buffer to VRAM
 		startZ80
 		rts
 

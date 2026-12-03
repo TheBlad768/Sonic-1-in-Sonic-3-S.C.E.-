@@ -28,8 +28,8 @@ Obj_Spawn_FinalZone:
 .set
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) \
 		),object_control(a1)
 
 .return
@@ -63,7 +63,7 @@ Obj_Spawn_FinalZone:
 		bset	#status.player.in_air,status(a1)
 		clr.b	jumping(a1)
 		move.b	#AniIDSonAni_Spring,anim(a1)
-		move.b	#setBit(object_control.lock_control),object_control(a1)		; lock controls
+		move.b	#bit2mask(object_control.lock_control),object_control(a1)	; lock controls
 
 .return2
 		rts

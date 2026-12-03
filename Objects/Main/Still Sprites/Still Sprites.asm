@@ -13,7 +13,7 @@ Obj_StillSprite:
 
 		; init
 		move.l	#Map_StillSprites,mappings_addr(a0)
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 
 		; get
 		move.w	subtype(a0),d0

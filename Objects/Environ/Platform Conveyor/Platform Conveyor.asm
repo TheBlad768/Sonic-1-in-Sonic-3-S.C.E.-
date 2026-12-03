@@ -341,11 +341,11 @@ PlatformConveyor_ChangeDirection:
 ; init
 ObjDat_LabyrinthPlatformConveyor:	subObjMainData \
 				Obj_PlatformConveyor_Platforms.main, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.static_mappings), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.static_mappings), \
 				0, 32, 32, 4, $406, 2, FALSE, Map_LabyrinthPlatformConveyor_Platform
 
-ObjDat_SpinningPlatformConveyor:	subObjMainData SpinningPlatformConveyor_Platforms.main, setBit(render_flags.level), 0, 14, 32, 4, $3C8, 0, FALSE, Map_SpinningPlatform
+ObjDat_SpinningPlatformConveyor:	subObjMainData SpinningPlatformConveyor_Platforms.main, bit2mask(render_flags.level), 0, 14, 32, 4, $3C8, 0, FALSE, Map_SpinningPlatform
 ; ---------------------------------------------------------------------------
 
 		; mappings
