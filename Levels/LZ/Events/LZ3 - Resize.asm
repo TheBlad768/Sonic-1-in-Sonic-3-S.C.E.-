@@ -69,7 +69,7 @@ LZ3_Resize:
 		beq.s	.return
 
 		; next zone
-		move.w	#bytes_to_word(LevelID_SLZ,ACT_1),d0
+		move.w	#makeWord(LevelID_SLZ,ACT_1),d0
 		jmp	(StartNewLevel).w
 
 ; ---------------------------------------------------------------------------

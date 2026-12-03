@@ -102,7 +102,7 @@ But_MZBlock:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_Button:		subObjMainData Obj_Button.main, setBit(render_flags.level), 0, 24, 32, 4, $47C, 0, FALSE, Map_Button
+ObjDat_Button:		subObjMainData Obj_Button.main, bit2mask(render_flags.level), 0, 24, 32, 4, $47C, 0, FALSE, Map_Button
 ; ---------------------------------------------------------------------------
 
 		; mappings

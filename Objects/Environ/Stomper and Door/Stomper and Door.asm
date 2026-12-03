@@ -71,7 +71,7 @@ Obj_ScrapStomp:
 ; ---------------------------------------------------------------------------
 
 .isSBZ12
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		move.w	#priority_4,priority(a0)
 		move.w	x_pos(a0),scrapstomp.origX(a0)
 		move.w	y_pos(a0),scrapstomp.origY(a0)

@@ -91,7 +91,7 @@ Obj_LavaBall:
 
 .notSLZ
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set lava ball collision type
-		move.w	#bytes_to_word(16/2,16/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,16/2),collision_height(a0)			; set height and width collision
 		bset	#shield_reaction.fire_shield,shield_reaction(a0)
 
 		; check MZ boss
@@ -106,12 +106,12 @@ Obj_LavaBall:
 		move.b	subtype.byte(a0),d0
 		add.w	d0,d0								; multiply by 2
 		move.w	LavaBall_Speeds(pc,d0.w),y_vel(a0)				; load object speed (vertical)
-		move.w	#bytes_to_word(16/2,32/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(16/2,32/2),y_radius(a0)				; set y_radius and x_radius
 
 		; check
 		cmpi.b	#6,subtype.byte(a0)						; is object type below $06?
 		blo.s	.sound								; if yes, branch
-		move.w	#bytes_to_word(32/2,16/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(32/2,16/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#2,anim(a0)							; use horizontal animation
 		move.w	y_vel(a0),x_vel(a0)						; set horizontal speed
 		clr.w	y_vel(a0)							; delete vertical speed
@@ -233,8 +233,8 @@ LavaBall_Type07:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_LavaMaker:	subObjMainData Obj_LavaMaker.makelava, setBit(render_flags.level), 0, 64, 64, 0, 0, 0, FALSE, Map_Offscreen
-ObjDat_LavaBall:	subObjMainData Obj_LavaBall.action, setBit(render_flags.level), 0, 16, 16, 3, $298, 0, FALSE, Map_LavaBall
+ObjDat_LavaMaker:	subObjMainData Obj_LavaMaker.makelava, bit2mask(render_flags.level), 0, 64, 64, 0, 0, 0, FALSE, Map_Offscreen
+ObjDat_LavaBall:	subObjMainData Obj_LavaBall.action, bit2mask(render_flags.level), 0, 16, 16, 3, $298, 0, FALSE, Map_LavaBall
 ; ---------------------------------------------------------------------------
 
 		; mappings

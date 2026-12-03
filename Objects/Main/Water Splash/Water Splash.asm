@@ -25,10 +25,10 @@ Obj_WaterSplash:
 		lea	sub2_x_pos(a0),a2						; $16-$23 bytes reserved
 		move.w	x_pos(a0),(a2)+
 		move.w	y_pos(a0),(a2)+
-		move.w	#bytes_to_word(0,5),(a2)+
+		move.w	#makeWord(0,5),(a2)+
 		move.w	x_pos(a0),(a2)+
 		move.w	y_pos(a0),(a2)+
-		move.w	#bytes_to_word(5,5),(a2)+
+		move.w	#makeWord(5,5),(a2)+
 
 .main
 		move.w	(Player_1+x_pos).w,x_pos(a0)
@@ -105,7 +105,7 @@ sub_38534:
 		; check
 		move.b	render_flags(a0),d0
 		add.b	status(a1),d0
-		andi.b	#setBit(status.npc.x_flip),d0
+		andi.b	#bit2mask(status.npc.x_flip),d0
 		beq.s	.return
 		move.b	#5,sub3_mapframe-sub3_x_pos(a2)
 
@@ -163,7 +163,7 @@ loc_385D2:
 		; check
 		btst	#status.player.in_air,status(a1)				; is the player in the air?
 		beq.s	locret_38636							; if not, branch
-		andi.w	#bytes_to_word(btnLR,0),d5
+		andi.w	#makeWord(btnLR,0),d5
 		bne.s	locret_38636
 
 		; player move
@@ -204,7 +204,7 @@ loc_38652:
 		move.w	#-$680,y_vel(a1)
 		bset	#status.player.in_air,status(a1)
 		move.b	#1,jumping(a1)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a1)
 		bset	#status.player.rolling,status(a1)
 		rts
@@ -214,8 +214,8 @@ loc_38652:
 ; init
 ObjDat_WaterSplash:	subObjMainData \
 			Obj_WaterSplash.main, \
-				setBit(render_flags.level) | \
-				setBit(render_flags.multi_sprite), \
+				bit2mask(render_flags.level) | \
+				bit2mask(render_flags.multi_sprite), \
 			0, 256, 320, 6, $36E, 0, FALSE, Map_WaterSplash
 ; ---------------------------------------------------------------------------
 

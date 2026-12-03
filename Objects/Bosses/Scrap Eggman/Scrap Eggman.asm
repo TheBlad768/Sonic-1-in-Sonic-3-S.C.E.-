@@ -16,8 +16,8 @@ Obj_ScrapEggman:
 
 		; set control desk palette
 		lea	(Normal_palette_line_2+$14).w,a1
-		move.l	#words_to_long($CAA,$A88),(a1)+
-		move.l	#words_to_long($866,$644),(a1)+
+		move.l	#makeLong($CAA,$A88),(a1)+
+		move.l	#makeLong($866,$644),(a1)+
 		move.w	#$20,(a1)
 
 		; init

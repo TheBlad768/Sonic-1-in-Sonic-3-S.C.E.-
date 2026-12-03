@@ -87,7 +87,7 @@ Obj_Newtron:
 		cmpi.b	#1,mapping_frame(a0)
 		bne.s	.checkfall
 		move.b	#collision_type.npc.touch,collision_type(a0)			; set newtron collision type
-		move.w	#bytes_to_word(32/2,40/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(32/2,40/2),collision_height(a0)			; set height and width collision
 
 .checkfall
 		MoveSpriteYOnly
@@ -104,7 +104,7 @@ Obj_Newtron:
 
 .notgreen
 		move.b	#collision_type.npc.touch,collision_type(a0)			; set newtron collision type
-		move.w	#bytes_to_word(16/2,40/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,40/2),collision_height(a0)			; set height and width collision
 
 		; set x velocity
 		move.w	#$200,x_vel(a0)							; move newtron horizontally
@@ -137,7 +137,7 @@ Obj_Newtron:
 		cmpi.b	#1,mapping_frame(a0)
 		bne.s	.firemissile
 		move.b	#collision_type.npc.touch,collision_type(a0)			; set newtron collision type
-		move.w	#bytes_to_word(32/2,40/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(32/2,40/2),collision_height(a0)			; set height and width collision
 
 .firemissile
 		cmpi.b	#2,mapping_frame(a0)

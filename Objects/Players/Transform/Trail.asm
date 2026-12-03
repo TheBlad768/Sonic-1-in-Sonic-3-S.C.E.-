@@ -60,5 +60,5 @@ Obj_HyperSonicKnux_Trail:
 ; init
 ObjDat_HyperSonicKnux_Trail:		subObjMainData \
 					Obj_HyperSonicKnux_Trail.main, \
-						setBit(render_flags.level), \
+						bit2mask(render_flags.level), \
 					0, 48, 48, 2, ArtTile_Player_1, 0, FALSE, Map_Knuckles

@@ -91,21 +91,21 @@ SpecialStage.exit_flag					ds.b 1
 ; ---------------------------------------------------------------------------
 
 SpecialStage_VDP:
-		dc.w $8004								; disable HInt, HV counter, 8-color mode
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8300+(VRAM_Plane_B_Name_Table>>10)				; set window nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $8700+(2<<4)							; set background color (line 3; color 0)
-		dc.w $8B03								; line scroll mode
-		dc.w $8C81								; set 40cell screen size, no interlacing, no s/h
-		dc.w $9011								; 64x64 cell nametable area
-		dc.w $9100								; set window H position at default
-		dc.w $9200								; set window V position at default
+		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regBGColor(2,0)							; set background color (line 3; color 0)
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_LINE)			; line scroll mode
+		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
+		dc.w regPlaneSize(64,64)						; 64x64 cell nametable area
+		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
+		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
 		dc.w 0									; end marker
 SpecialStage_VDP2:
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $9001								; 64x32 cell nametable area
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
 		dc.w 0									; end marker
 
 ; =============== S U B R O U T I N E =======================================
@@ -235,7 +235,7 @@ SpecialStageScreen:
 
 		btst	#button_C,(Ctrl_1_held).w					; is C button held?
 		beq.s	.cnotheld							; if not, branch
-		move.w	#$8C89,VDP_control_port-VDP_control_port(a5)			; set shadow/highlight mode
+		move.w	#regMode4(MODE_H40|SHADOWHILITE_ON|INTERLACE_OFF),VDP_control_port-VDP_control_port(a5)	; set shadow/highlight mode
 
 .cnotheld
 		btst	#button_A,(Ctrl_1_held).w					; is A button held?
@@ -293,7 +293,7 @@ SpecialStageScreen:
 		; set
 		move.l	#VInt_Main,(V_int_ptr).w					; set VInt pointer
 		move.w	#1*60,(Demo_timer).w						; set delay time to 1 second
-		move.w	#bytes_to_word((palette_line_0>>8),64-1),(Palette_fade_info).w	; set fade info and fade count
+		move.w	#makeWord((palette_line_0>>8),64-1),(Palette_fade_info).w	; set fade info and fade count
 		clr.w	(Pal_fade_delay).w
 
 .finloop

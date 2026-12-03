@@ -30,14 +30,14 @@ Handle_Onscreen_Water_Height:
 
 .set
 		st	(Water_full_screen_flag).w
-		st	(H_int_counter).w						; set 256-1
+		st	(H_int_counter).w						; set gameplay_plane_height-1
 		rts
 ; ---------------------------------------------------------------------------
 
 .check
 		cmpi.w	#screen_height-1,d0
 		blo.s	.counter
-		moveq	#-1,d0								; set 256-1
+		moveq	#-1,d0								; set gameplay_plane_height-1
 
 .counter
 		move.b	d0,(H_int_counter).w
@@ -224,7 +224,7 @@ LZ_WaterTunnels:
 
 .movesonic
 		addq.w	#4,x_pos(a1)
-		move.l	#words_to_long($400,0),x_vel(a1)
+		move.l	#makeLong($400,0),x_vel(a1)
 		move.b	#AniIDSonAni_Float2,anim(a1)
 		bset	#status.player.in_air,status(a1)
 		bclr	#status.player.rolling,status(a1)
@@ -325,7 +325,7 @@ loc_3F6A:
 
 		; remove water slide flag
 		andi.b	#~( \
-			setBit(status_secondary.sliding) \
+			bit2mask(status_secondary.sliding) \
 		)&$FF,status_secondary(a1)
 
 locret_3F7A:
@@ -379,7 +379,7 @@ loc_3F9A:
 
 		; set water slide flag
 		ori.b	#( \
-			setBit(status_secondary.sliding) \
+			bit2mask(status_secondary.sliding) \
 		)&$FF,status_secondary(a1)
 
 		; play continuous sfx
@@ -431,7 +431,7 @@ loc_72EE:
 
 		; set water slide flag
 		ori.b	#( \
-			setBit(status_secondary.sliding) \
+			bit2mask(status_secondary.sliding) \
 		)&$FF,status_secondary(a1)
 		rts
 ; ---------------------------------------------------------------------------

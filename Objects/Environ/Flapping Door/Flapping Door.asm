@@ -18,8 +18,8 @@ Obj_FlapDoor:
 		; init
 		move.l	#Map_FlapDoor,mappings_addr(a0)
 		move.w	#make_art_tile($328,2,FALSE),art_tile(a0)
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.w	#bytes_to_word(80/2,80/2),height_pixels(a0)			; set height and width
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.w	#makeWord(80/2,80/2),height_pixels(a0)				; set height and width
 		move.l	#.openclose,code_addr(a0)
 
 		; set
@@ -52,8 +52,8 @@ Obj_FlapDoor:
 
 		; disable wind tunnel
 		move.b	#( \
-			setBit(WindTunnel_holding_flag.player_1) | \
-			setBit(WindTunnel_holding_flag.player_2) \
+			bit2mask(WindTunnel_holding_flag.player_1) | \
+			bit2mask(WindTunnel_holding_flag.player_2) \
 		),(WindTunnel_holding_flag).w
 
 .solid

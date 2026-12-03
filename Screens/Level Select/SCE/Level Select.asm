@@ -855,11 +855,11 @@ LevelSelect_Code:
 		lea	(Collected_emeralds_array).w,a2
 
 	if ChaosEmeralds_Count=7
-		move.l	#words_to_long($101,$101),(a2)+					; set 'got emerald' flags
-		move.l	#words_to_long($101,$100),(a2)+
+		move.l	#makeLong($101,$101),(a2)+					; set 'got emerald' flags
+		move.l	#makeLong($101,$100),(a2)+
 	elseif ChaosEmeralds_Count=6
-		move.l	#words_to_long($101,$101),(a2)+					; set 'got emerald' flags
-		move.l	#words_to_long($101,0),(a2)+
+		move.l	#makeLong($101,$101),(a2)+					; set 'got emerald' flags
+		move.l	#makeLong($101,0),(a2)+
 	else
 		fatal "Warning! It needs to be fixed here too!"
 	endif
@@ -889,5 +889,5 @@ LevelSelect_Code:
 ; =============== S U B R O U T I N E =======================================
 
 LevelSelect_UpdateScreen:
-		dma68kToVDP (LevelSelect.buffer2),VRAM_Plane_A_Name_Table,VRAM_Plane_Table_Size,VRAM	; foreground buffer to VRAM
+		dma68kToVDP LevelSelect.buffer2,VRAM_Plane_A_Name_Table,VRAM_Plane_Table_Size,VRAM	; foreground buffer to VRAM
 		rts

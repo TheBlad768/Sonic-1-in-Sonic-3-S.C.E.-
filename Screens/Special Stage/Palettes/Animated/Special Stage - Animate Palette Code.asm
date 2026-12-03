@@ -37,11 +37,11 @@ AnPal_SpecialStage:
 		move.w	d0,(SpecialStage.pcycle_counter2).w
 		lea	byte_4ABC(pc),a1
 		adda.w	d0,a1
-		move.w	#$8200,d0							; set foreground nametable address
+		move.w	#regPlaneA(0),d0						; set foreground nametable address
 		move.b	(a1)+,d0
 		move.w	d0,VDP_control_port-VDP_control_port(a5)
 		move.b	(a1),(V_scroll_value).w
-		move.w	#$8400,d0							; set background nametable address
+		move.w	#regPlaneB(0),d0						; set background nametable address
 		move.b	(a0)+,d0
 		move.w	d0,VDP_control_port-VDP_control_port(a5)
 		move.l	#vdpComm(0,VSRAM,WRITE),VDP_control_port-VDP_control_port(a5)

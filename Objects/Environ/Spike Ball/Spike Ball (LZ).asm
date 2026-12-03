@@ -21,7 +21,7 @@ Obj_SpikeBall_LZ:
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
 		move.b	#1,mapping_frame(a0)						; set "spike ball" frame
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set spike ball collision type
-		move.w	#bytes_to_word(16/2,16/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,16/2),collision_height(a0)			; set height and width collision
 		move.w	x_pos(a0),spikeball_lz.origX(a0)
 		move.w	y_pos(a0),spikeball_lz.origY(a0)
 
@@ -35,8 +35,8 @@ Obj_SpikeBall_LZ:
 		ror.b	#2,d0
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		)<<6,d0
 
 		move.b	d0,angle(a0)
@@ -47,7 +47,7 @@ Obj_SpikeBall_LZ:
 		move.l	#Draw_Sprite,code_addr(a1)
 		move.l	mappings_addr(a0),mappings_addr(a1)
 		move.w	art_tile(a0),art_tile(a1)
-		moveq	#setBit(render_flags.multi_sprite),d0				; set multi-draw flag
+		moveq	#bit2mask(render_flags.multi_sprite),d0				; set multi-draw flag
 		or.b	render_flags(a0),d0
 		move.b	d0,render_flags(a1)
 		move.w	#priority_5,priority(a1)
@@ -175,7 +175,7 @@ SpikeBall_LZ_Move:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_SpikeBall_LZ:	subObjMainData Obj_SpikeBall_LZ.main, setBit(render_flags.level), 0, 48, 48, 4, $310, 0, FALSE, Map_SpikeBall_LZ
+ObjDat_SpikeBall_LZ:	subObjMainData Obj_SpikeBall_LZ.main, bit2mask(render_flags.level), 0, 48, 48, 4, $310, 0, FALSE, Map_SpikeBall_LZ
 ; ---------------------------------------------------------------------------
 
 		; mappings

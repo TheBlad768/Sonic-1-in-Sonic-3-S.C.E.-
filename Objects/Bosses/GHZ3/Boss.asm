@@ -218,7 +218,7 @@ BossBall_Defeated:
 
 .notfree3
 		bset	#render_flags.x_flip,render_flags(a0)
-		move.l	#words_to_long($400,0),x_vel(a0)
+		move.l	#makeLong($400,0),x_vel(a0)
 
 		; reset animate art
 		clr.l	(Anim_Counters).w
@@ -284,7 +284,7 @@ Obj_BossBall_Crane:
 		; init
 		lea	ObjDat_BossBall_Crane(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		ori.b	#setBit(render_flags.static_mappings),render_flags(a0)		; set static mapping flag
+		ori.b	#bit2mask(render_flags.static_mappings),render_flags(a0)	; set static mapping flag
 		move.b	#26,child_dy(a0)
 		move.w	#-$200,bossball_crane.speed(a0)					; set speed
 		move.w	#$80,circular_angle(a0)						; set circular angle
@@ -362,7 +362,7 @@ Obj_BossBall_Chain:
 		; init
 		lea	ObjDat_BossBall_Chain(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		ori.b	#setBit(render_flags.static_mappings),render_flags(a0)		; set static mapping flag
+		ori.b	#bit2mask(render_flags.static_mappings),render_flags(a0)	; set static mapping flag
 		bsr.s	BossBall_GetWaitTime
 		move.l	#.down,code_addr(a0)
 
@@ -455,7 +455,7 @@ Obj_BossBall_Scaled:
 		bset	#render_flags.x_flip,render_flags(a0)
 		st	scaling_scale_prev_factor(a0)					; reset prev scale factor
 		move.w	#$3F,wait_timer(a0)
-		move.l	#words_to_long($300,$200),x_vel(a0)
+		move.l	#makeLong($300,$200),x_vel(a0)
 		move.w	#tiles_to_bytes($340),scaling_art_tile(a0)			; VRAM
 		move.l	#.wait,code_addr(a0)
 		move.l	#ArtScaled_RobotnikGHZ,d0					; art pointer

@@ -129,7 +129,7 @@ Obj_Teleport:
 .notwrapping
 		clr.b	teleport_p1_attached.routine-teleport_p1_attached(a4)		; clear routine
 		clr.b	object_control(a1)						; restore Player's movement
-		move.l	#words_to_long(0,$200),x_vel(a1)				; x_vel + y_vel
+		move.l	#makeLong(0,$200),x_vel(a1)					; x_vel + y_vel
 
 .return
 		rts
@@ -158,8 +158,8 @@ loc_271D0:
 
 		; lock controls and disable object interaction
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a1)
 
 		move.b	#PlayerID_Control,routine(a1)

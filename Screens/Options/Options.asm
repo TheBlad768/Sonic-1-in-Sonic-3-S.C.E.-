@@ -36,16 +36,16 @@ Options.vertical_count					ds.w 1
 ; ---------------------------------------------------------------------------
 
 Options_VDP:
-		dc.w $8004								; disable HInt, HV counter, 8-color mode
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8300+(VRAM_Plane_B_Name_Table>>10)				; set window nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $8700+(2<<4)							; set background color (line 3; color 0)
-		dc.w $8B00								; full-screen horizontal and vertical scrolling
-		dc.w $8C81								; set 40cell screen size, no interlacing, no s/h
-		dc.w $9001								; 64x32 cell nametable area
-		dc.w $9100								; set window H position at default
-		dc.w $9200								; set window V position at default
+		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regBGColor(2,0)							; set background color (line 3; color 0)
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_FULL)			; full-screen horizontal and vertical scrolling
+		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
+		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
+		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
+		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
 		dc.w 0									; end marker
 
 ; =============== S U B R O U T I N E =======================================
@@ -460,7 +460,7 @@ Options_MarkFields:
 		; check icon
 		cmpi.w	#make_art_tile(0,1,FALSE),d3
 		bne.s	.skipi
-		move.l	#words_to_long($253B,$253C),-(38*2)(a2)				; send icon data
+		move.l	#makeLong($253B,$253C),-(38*2)(a2)				; send icon data
 
 .skipi
 

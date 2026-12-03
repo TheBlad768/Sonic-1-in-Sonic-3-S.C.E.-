@@ -40,7 +40,7 @@ Obj_BossFinal_Cylinder:
 		lea	ObjDat_BossFinal_Cylinder(pc),a1
 		jsr	(SetUp_ObjAttributes).w
 		bset	#status.npc.no_balancing,status(a0)				; disable player's balance animation
-		move.w	#bytes_to_word(64/2,128/2),bossexplosion.xoffset(a0)		; set x offset range and y offset range
+		move.w	#makeWord(64/2,128/2),bossexplosion.xoffset(a0)			; set x offset range and y offset range
 		move.l	#.main,code_addr(a0)
 
 		; check flipy
@@ -104,7 +104,7 @@ Obj_BossFinal_Cylinder:
 		bne.s	.fset								; if not, return
 		clr.b	double_jump_flag(a1)						; make him stop gliding
 		move.b	#AniIDSonAni_Roll,anim(a1)					; put Knuckles in his roll animation
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 
 .fset
 

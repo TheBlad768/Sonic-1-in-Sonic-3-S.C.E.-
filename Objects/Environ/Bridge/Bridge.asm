@@ -36,8 +36,8 @@ Obj_TensionBridge:
 		move.l	#TensionBridge_CheckExplosion,code_addr(a0)			; bridge explosion
 
 .normal
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(16/2,256/2,priority_3),height_pixels(a0)	; set height, width and priority
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(16/2,256/2,priority_3),height_pixels(a0)		; set height, width and priority
 		move.w	y_pos(a0),d2
 		move.w	d2,tensionbridge.origY(a0)					; save ypos
 		move.w	x_pos(a0),d3
@@ -85,11 +85,11 @@ TensionBridge_CreateSegments:
 		move.w	y_pos(a0),y_pos(a1)
 		move.l	mappings_addr(a0),mappings_addr(a1)
 		move.w	art_tile(a0),art_tile(a1)
-		moveq	#setBit(render_flags.multi_sprite),d0				; set multi-draw flag
+		moveq	#bit2mask(render_flags.multi_sprite),d0				; set multi-draw flag
 		or.b	render_flags(a0),d0
 		move.b	d0,render_flags(a1)
 		move.w	priority(a0),priority(a1)
-		move.w	#bytes_to_word(16/2,128/2),height_pixels(a1)			; set height and width
+		move.w	#makeWord(16/2,128/2),height_pixels(a1)				; set height and width
 		move.w	d1,mainspr_childsprites(a1)					; set number of child sprites
 		subq.w	#1,d1								; fix dbf
 		lea	sub2_x_pos(a1),a2						; starting address for subsprite data

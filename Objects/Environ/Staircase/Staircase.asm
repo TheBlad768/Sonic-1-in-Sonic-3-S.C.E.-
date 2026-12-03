@@ -23,8 +23,8 @@ Obj_Staircase:
 		; init
 		; set static mapping and screen coordinates flag
 		ori.b	#( \
-			setBit(render_flags.level) | \
-			setBit(render_flags.static_mappings) \
+			bit2mask(render_flags.level) | \
+			bit2mask(render_flags.static_mappings) \
 		),render_flags(a0)
 
 		; check
@@ -66,7 +66,7 @@ Obj_Staircase:
 		move.l	#Map_Staircase,mappings_addr(a1)
 		move.w	#make_art_tile(0,2,FALSE),art_tile(a1)
 		move.b	render_flags(a0),render_flags(a1)
-		move.l	#bytes_word_to_long(32/2,32/2,priority_3),height_pixels(a1)	; set height, width and priority
+		move.l	#makeLongBW(32/2,32/2,priority_3),height_pixels(a1)		; set height, width and priority
 		move.b	subtype.byte(a0),subtype.byte(a1)
 		move.w	d2,x_pos(a1)
 		move.w	y_pos(a0),y_pos(a1)

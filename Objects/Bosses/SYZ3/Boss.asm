@@ -91,7 +91,7 @@ BossBlock_MoveLeftRight:
 		move.l	#BossBlock_Setup2,code_addr(a0)
 		move.l	#BossBlock_MoveDown,wait_addr(a0)
 		bset	#bossblock.spikeenable_bit,state_flags(a0)
-		move.l	#words_to_long(0,$180),x_vel(a0)
+		move.l	#makeLong(0,$180),x_vel(a0)
 
 .return
 		rts
@@ -398,7 +398,7 @@ BossBlock_Defeated:
 
 .notfree3
 		bset	#render_flags.x_flip,render_flags(a0)
-		move.l	#words_to_long($400,0),x_vel(a0)
+		move.l	#makeLong($400,0),x_vel(a0)
 
 		; return
 		move.l	#SYZ3_Resize.after_boss,(Level_data_addr_RAM.Resize).w
@@ -513,7 +513,7 @@ Obj_BossBlock_Block:
 		; init
 		lea	ObjDat_BossBlock_Block(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		move.w	#bytes_to_word(0,36),child_dx(a0)				; set dxy
+		move.w	#makeWord(0,36),child_dx(a0)					; set dxy
 		bset	#status.npc.no_balancing,status(a0)				; disable player's balance animation
 		move.l	#.check,code_addr(a0)
 

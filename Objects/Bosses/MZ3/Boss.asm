@@ -81,7 +81,7 @@ loc_183DE:
 ; ---------------------------------------------------------------------------
 
 loc_183E6:
-		move.l	#words_to_long($200,$100),x_vel(a0)				; x_vel + y_vel
+		move.l	#makeLong($200,$100),x_vel(a0)					; x_vel + y_vel
 		btst	#render_flags.x_flip,render_flags(a0)
 		bne.s	loc_183FE
 		neg.w	x_vel(a0)
@@ -288,7 +288,7 @@ BossFire_Defeated:
 
 .notfree3
 		bset	#render_flags.x_flip,render_flags(a0)
-		move.l	#words_to_long($400,0),x_vel(a0)
+		move.l	#makeLong($400,0),x_vel(a0)
 
 		; return
 		move.l	#MZ3_Resize.after_boss,(Level_data_addr_RAM.Resize).w
@@ -413,7 +413,7 @@ Obj_BossFire_Fire:
 		tst.b	subtype.byte(a0)
 		bne.s	loc_1870A
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set fire collision type
-		move.w	#bytes_to_word(16/2,16/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,16/2),collision_height(a0)			; set height and width collision
 		move.l	#loc_18886,code_addr(a0)
 		bra.w	loc_18886
 ; ---------------------------------------------------------------------------
@@ -440,7 +440,7 @@ Obj74_Drop:
 		subq.b	#1,bossfire_fire.timer(a0)
 		bpl.s	.return
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set fire collision type
-		move.w	#bytes_to_word(16/2,16/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(16/2,16/2),collision_height(a0)			; set height and width collision
 		clr.b	subtype.byte(a0)
 		addi.w	#$18,y_vel(a0)
 		bclr	#status.npc.y_flip,status(a0)
@@ -456,7 +456,7 @@ Obj74_Drop:
 Obj74_MakeFlame:
 		subq.w	#2,y_pos(a0)
 		bset	#high_priority_bit,art_tile(a0)					; high priority
-		move.l	#words_to_long($A0,0),x_vel(a0)
+		move.l	#makeLong($A0,0),x_vel(a0)
 		move.w	x_pos(a0),bossfire_fire.origX(a0)
 		move.w	y_pos(a0),bossfire_fire.origY(a0)
 		move.b	#3,bossfire_fire.timer(a0)					; set wait
@@ -628,7 +628,7 @@ Obj_BossFire_Scaled:
 		bne.s	.wait
 		move.l	#Child_Draw_Sprite,code_addr(a1)
 		move.l	#Map_BossFire_Pillar,mappings_addr(a1)
-		move.b	#setBit(render_flags.level),render_flags(a1)			; use screen coordinates
+		move.b	#bit2mask(render_flags.level),render_flags(a1)			; use screen coordinates
 		move.w	#priority_3,priority(a1)
 		move.w	#$1C20,x_pos(a1)
 		move.w	#$240,y_pos(a1)

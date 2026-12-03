@@ -230,7 +230,7 @@ BlocksDoors_TypeIndex: offsetTable
 		; moves up when a switch is pressed
 		tst.b	floatingblock.flag(a0)
 		bne.s	.loc_104A4
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_1),(Current_zone_and_act).w	; is level LZ1?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_1),(Current_zone_and_act).w		; is level LZ1?
 		bne.s	.aaa								; if not, branch
 		cmpi.b	#3,floatingblock.type(a0)
 		bne.s	.aaa
@@ -241,8 +241,8 @@ BlocksDoors_TypeIndex: offsetTable
 
 		; disable wind tunnel
 		move.b	#( \
-			setBit(WindTunnel_holding_flag.player_1) | \
-			setBit(WindTunnel_holding_flag.player_2) \
+			bit2mask(WindTunnel_holding_flag.player_1) | \
+			bit2mask(WindTunnel_holding_flag.player_2) \
 		),(WindTunnel_holding_flag).w
 
 .aaa
@@ -251,7 +251,7 @@ BlocksDoors_TypeIndex: offsetTable
 		move.b	floatingblock.type(a0),d0
 		btst	#0,(a2,d0.w)
 		beq.s	.loc_104AE
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_1),(Current_zone_and_act).w	; is level LZ1?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_1),(Current_zone_and_act).w		; is level LZ1?
 		bne.s	.loc_1049E							; if not, branch
 		cmpi.b	#3,d0
 		bne.s	.loc_1049E
@@ -467,15 +467,15 @@ BlocksDoors_TypeIndex: offsetTable
 		addq.b	#status.npc.y_flip,status(a0)
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		),status(a0)
 
 .loc_1068E
 
 		moveq	#signextendB( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		),d2
 
 		and.b	status(a0),d2
@@ -529,7 +529,7 @@ BlocksDoors_TypeIndex: offsetTable
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_FloatingBlock:		subObjMainData Obj_FloatingBlock.action, setBit(render_flags.level), 0, 0, 0, 3, 0, 2, FALSE, Map_FloatingBlock
+ObjDat_FloatingBlock:		subObjMainData Obj_FloatingBlock.action, bit2mask(render_flags.level), 0, 0, 0, 3, 0, 2, FALSE, Map_FloatingBlock
 ; ---------------------------------------------------------------------------
 
 		; mappings

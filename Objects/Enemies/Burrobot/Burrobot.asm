@@ -21,7 +21,7 @@ Obj_Burrobot:
 		; init
 		lea	ObjDat_Burrobot(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		move.w	#bytes_to_word(38/2,16/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(38/2,16/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#2,anim(a0)
 		move.l	#.Burrobot_ChkSonic,wait_addr(a0)
 		move.l	#.action,code_addr(a0)

@@ -16,16 +16,16 @@ Credits.end						ds.b 1
 ; ---------------------------------------------------------------------------
 
 Credits_VDP:
-		dc.w $8004								; disable HInt, HV counter, 8-color mode
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8300+(VRAM_Plane_B_Name_Table>>10)				; set window nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $8700+(0<<4)							; set background color (line 0; color 0)
-		dc.w $8B00								; full-screen horizontal and vertical scrolling
-		dc.w $8C81								; set 40cell screen size, no interlacing, no s/h
-		dc.w $9001								; 64x32 cell nametable area
-		dc.w $9100								; set window H position at default
-		dc.w $9200								; set window V position at default
+		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regBGColor(0,0)							; set background color (line 0; color 0)
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_FULL)			; full-screen horizontal and vertical scrolling
+		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
+		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
+		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
+		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
 		dc.w 0									; end marker
 
 ; =============== S U B R O U T I N E =======================================
@@ -92,7 +92,7 @@ CreditsScreen:
 		adda.w	(a1,d0.w),a1
 
 		; VRAM shift (font pos in VRAM) ; large and small font
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		make_art_tile(1,1,TRUE), \
 		make_art_tile($100,0,TRUE) \
 		),d5
@@ -186,7 +186,7 @@ Credits_Process_LoadText:
 		adda.w	d0,a1
 
 		; VRAM shift (font pos in VRAM) ; large and small font
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		make_art_tile(1,1,TRUE), \
 		make_art_tile($100,0,TRUE) \
 		),d5
@@ -220,7 +220,7 @@ Credits_Process_LoadText:
 .loadtext
 
 		; VRAM shift (font pos in VRAM) ; large and small font
-		move.l	#words_to_long( \
+		move.l	#makeLong( \
 		make_art_tile(1,0,TRUE), \
 		make_art_tile($100,0,TRUE) \
 		),d5
@@ -248,7 +248,7 @@ Credits_LoadText:
 		disableIntsSave
 		lea	(VDP_data_port).l,a6						; load VDP data address to a6
 		lea	VDP_control_port-VDP_data_port(a6),a5				; load VDP control address to a5
-		move.w	#$8F80,VDP_control_port-VDP_control_port(a5)			; VRAM increment at $80 bytes (vertical write)
+		move.w	#regAutoIncr($80),VDP_control_port-VDP_control_port(a5)		; VRAM increment at $80 bytes (vertical write)
 
 		; row increment value
 		move.l	#vdpCommDelta( \
@@ -277,7 +277,7 @@ Credits_LoadText:
 ; ---------------------------------------------------------------------------
 
 .exit
-		move.w	#$8F02,VDP_control_port-VDP_control_port(a5)			; VRAM increment at 2 bytes (horizontal write)
+		move.w	#regAutoIncr(2),VDP_control_port-VDP_control_port(a5)		; VRAM increment at 2 bytes (horizontal write)
 		enableIntsSave
 		rts
 
@@ -933,12 +933,12 @@ Credits_ScreenShake:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_CreditsRobotnik:			subObjMainData Obj_CreditsRobotnik.defeated, setBit(render_flags.level), 0, 64, 56, 3, $182, 0, FALSE, Map_CreditsRobotnik
-ObjDat_CreditsRobotnik_Emeralds:	subObjMainData Obj_CreditsRobotnik_Emeralds.main, setBit(render_flags.level), 0, 16, 16, 1, $2D3, 0, FALSE, Map_ECha
-ObjDat_CreditsEggRobo:			subObjMainData Obj_CreditsEggRobo.animate, setBit(render_flags.level), 0, 64, 56, 5, $232, 0, FALSE, Map_CreditsEggRobo
-ObjDat_CreditsEggRobo_Emeralds:		subObjMainData Obj_CreditsEggRobo_Emeralds.circular, setBit(render_flags.level), 0, 16, 16, 1, $2D3, 0, FALSE, Map_ECha
-ObjDat_CreditsEggRobo_ScrapMetal:	subObjMainData Draw_Sprite, setBit(render_flags.level), 0, 64, 112, 4, $232, 0, FALSE, Map_CreditsEggRobo
-ObjDat_CreditsEggRobo_Eyes:		subObjMainData Obj_CreditsEggRobo_Eyes.refresh, setBit(render_flags.level), 0, 16, 16, 3, $232, 0, FALSE, Map_CreditsEggRobo
+ObjDat_CreditsRobotnik:			subObjMainData Obj_CreditsRobotnik.defeated, bit2mask(render_flags.level), 0, 64, 56, 3, $182, 0, FALSE, Map_CreditsRobotnik
+ObjDat_CreditsRobotnik_Emeralds:	subObjMainData Obj_CreditsRobotnik_Emeralds.main, bit2mask(render_flags.level), 0, 16, 16, 1, $2D3, 0, FALSE, Map_ECha
+ObjDat_CreditsEggRobo:			subObjMainData Obj_CreditsEggRobo.animate, bit2mask(render_flags.level), 0, 64, 56, 5, $232, 0, FALSE, Map_CreditsEggRobo
+ObjDat_CreditsEggRobo_Emeralds:		subObjMainData Obj_CreditsEggRobo_Emeralds.circular, bit2mask(render_flags.level), 0, 16, 16, 1, $2D3, 0, FALSE, Map_ECha
+ObjDat_CreditsEggRobo_ScrapMetal:	subObjMainData Draw_Sprite, bit2mask(render_flags.level), 0, 64, 112, 4, $232, 0, FALSE, Map_CreditsEggRobo
+ObjDat_CreditsEggRobo_Eyes:		subObjMainData Obj_CreditsEggRobo_Eyes.refresh, bit2mask(render_flags.level), 0, 16, 16, 3, $232, 0, FALSE, Map_CreditsEggRobo
 
 PLC_Credits: plrlistheader
 		plreq $100, ArtKosPlusM_CreditsSmallText

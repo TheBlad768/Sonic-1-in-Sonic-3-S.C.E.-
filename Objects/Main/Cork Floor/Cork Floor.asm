@@ -94,7 +94,7 @@ Obj_CorkFloor:
 
 .setroll
 		bset	#status.player.rolling,status(a1)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a1)
 		move.w	#-$300,y_vel(a1)
 
@@ -217,7 +217,7 @@ CorkFloor_Speeds:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_CorkFloor:	subObjMainData Obj_CorkFloor.solid, setBit(render_flags.level), 0, 80, 32, 5, 1, 2, FALSE, Map_CorkFloor
+ObjDat_CorkFloor:	subObjMainData Obj_CorkFloor.solid, bit2mask(render_flags.level), 0, 80, 32, 5, 1, 2, FALSE, Map_CorkFloor
 ; ---------------------------------------------------------------------------
 
 		; mappings

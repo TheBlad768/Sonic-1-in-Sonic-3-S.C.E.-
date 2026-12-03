@@ -18,7 +18,7 @@ Obj_Crabmeat:
 		; init
 		lea	ObjDat_Crabmeat(pc),a1
 		jsr	(SetUp_ObjAttributes).w
-		move.w	#bytes_to_word(32/2,32/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(32/2,32/2),y_radius(a0)				; set y_radius and x_radius
 		move.l	#.checkfall,code_addr(a0)
 
 .checkfall
@@ -197,7 +197,7 @@ Obj_Crabmeat_Missile:
 		move.l	#.main,code_addr(a0)
 
 		; set x_vel and y_vel
-		move.l	#words_to_long(-$100,-$400),x_vel(a0)				; x_vel and y_vel
+		move.l	#makeLong(-$100,-$400),x_vel(a0)				; x_vel and y_vel
 		tst.b	subtype.byte(a0)
 		beq.s	.main
 		neg.w	x_vel(a0)

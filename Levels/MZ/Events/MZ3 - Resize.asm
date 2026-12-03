@@ -114,7 +114,7 @@ MZ3_Resize:
 		beq.s	.return2
 
 		; next zone
-		move.w	#bytes_to_word(LevelID_SYZ,ACT_1),d0
+		move.w	#makeWord(LevelID_SYZ,ACT_1),d0
 		jmp	(StartNewLevel).w
 ; ---------------------------------------------------------------------------
 

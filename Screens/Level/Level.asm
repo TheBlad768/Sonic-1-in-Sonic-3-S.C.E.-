@@ -3,16 +3,16 @@
 ; ---------------------------------------------------------------------------
 
 Level_VDP:
-		dc.w $8004								; disable HInt, HV counter, 8-color mode
-		dc.w $8200+(VRAM_Plane_A_Name_Table>>10)				; set foreground nametable address
-		dc.w $8300+(VRAM_Plane_B_Name_Table>>10)				; set window nametable address
-		dc.w $8400+(VRAM_Plane_B_Name_Table>>13)				; set background nametable address
-		dc.w $8700+(2<<4)							; set background color (line 3; color 0)
-		dc.w $8B03								; line scroll mode
-		dc.w $8C81								; set 40cell screen size, no interlacing, no s/h
-		dc.w $9001								; 64x32 cell nametable area
-		dc.w $9100								; set window H position at default
-		dc.w $9200								; set window V position at default
+		dc.w regMode1(HINT_OFF|HVLATCH_OFF)					; disable HInt, HV counter, 8-color mode
+		dc.w regPlaneA(VRAM_Plane_A_Name_Table)					; set foreground nametable address
+		dc.w regWindow(VRAM_Plane_B_Name_Table)					; set window nametable address
+		dc.w regPlaneB(VRAM_Plane_B_Name_Table)					; set background nametable address
+		dc.w regBGColor(2,0)							; set background color (line 3; color 0)
+		dc.w regMode3(EXINT_OFF|VSCROLL_FULL|HSCROLL_LINE)			; line scroll mode
+		dc.w regMode4(MODE_H40|SHADOWHILITE_OFF|INTERLACE_OFF)			; set 40cell screen size, no interlacing, no s/h
+		dc.w regPlaneSize(64,32)						; 64x32 cell nametable area
+		dc.w regWindowHLoc(DOCK_LEFT,0)						; set window H position at default
+		dc.w regWindowVLoc(DOCK_TOP,0)						; set window V position at default
 		dc.w 0									; end marker
 
 ; =============== S U B R O U T I N E =======================================
@@ -63,7 +63,7 @@ LevelScreen:
 
 		btst	#button_C,(Ctrl_1_held).w					; is C button held?
 		beq.s	.cnotheld							; if not, branch
-		move.w	#$8C89,VDP_control_port-VDP_control_port(a6)			; set shadow/highlight mode ; warning: don't overwrite a6
+		move.w	#regMode4(MODE_H40|SHADOWHILITE_ON|INTERLACE_OFF),VDP_control_port-VDP_control_port(a6)	; set shadow/highlight mode ; warning: don't overwrite a6
 
 .cnotheld
 		btst	#button_A,(Ctrl_1_held).w					; is A button held?
@@ -73,7 +73,7 @@ LevelScreen:
 .anotheld
 	endif
 
-		move.w	#$8A00+255,(H_int_counter_command).w				; set palette change position (for water)
+		move.w	#regHIntLine(gameplay_plane_height-1),(H_int_counter_command).w	; set palette change position (for water)
 		move.w	(H_int_counter_command).w,VDP_control_port-VDP_control_port(a6)	; warning: don't overwrite a6
 
 		; load player palette
@@ -122,7 +122,7 @@ LevelScreen:
 		clearRAM Water_palette_line_2, Normal_palette
 		tst.b	(Water_flag).w
 		beq.s	.notwater
-		move.w	#$8014,VDP_control_port-VDP_control_port(a6)			; H-int enabled	; last use a6 here
+		move.w	#regMode1(HINT_ON|HVLATCH_OFF),VDP_control_port-VDP_control_port(a6)	; H-int enabled ; last use a6 here
 
 .notwater
 
@@ -209,7 +209,7 @@ LevelScreen:
 		; check water
 		tst.b	(Water_flag).w
 		beq.s	.notwater2
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_3),(Current_zone_and_act).w	; is LZ3?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_3),(Current_zone_and_act).w		; is LZ3?
 		beq.s	.notwater2							; if yes, branch
 		move.l	#Obj_WaveSplash,(Wave_Splash+code_addr).w
 
@@ -230,7 +230,7 @@ LevelScreen:
 		jsr	(Render_Sprites).w
 		jsr	(Animate_Tiles).w
 		bsr.w	GetDemoPtr
-		move.w	#bytes_to_word((palette_line_1>>8),48-1),(Palette_fade_info).w	; set fade info and fade count
+		move.w	#makeWord((palette_line_1>>8),48-1),(Palette_fade_info).w	; set fade info and fade count
 		jsr	(Pal_FillBlack).w
 
 		; set wait
@@ -239,7 +239,7 @@ LevelScreen:
 		move.w	d0,(Dynamic_object_RAM+(object_size*5)+wait_timer).w		; time for Title Card
 
 		; set
-		move.w	#bytes_to_word(~button_start_mask,0),d0
+		move.w	#makeWord(~button_start_mask,0),d0
 		move.w	d0,(Ctrl_1).w
 		move.w	d0,(Ctrl_2).w
 		move.l	#VInt_Level,(V_int_ptr).w					; set VInt pointer
@@ -320,7 +320,7 @@ SpawnLevelMainSprites:
 		lea	(Player_1).w,a1							; a1=character
 		lea	(Player_2).w,a2							; a2=character
 
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_4),(Current_zone_and_act).w	; is LZ4?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_4),(Current_zone_and_act).w		; is LZ4?
 		bne.s	.notLZ4								; if not, branch
 
 		; set fall
@@ -338,7 +338,7 @@ SpawnLevelMainSprites:
 		bset	#status.player.in_air,status(a2)
 
 .notLZ4
-		cmpi.w	#bytes_to_word(LevelID_SBZ,ACT_3),(Current_zone_and_act).w	; is FZ?
+		cmpi.w	#makeWord(LevelID_SBZ,ACT_3),(Current_zone_and_act).w		; is FZ?
 		bne.s	.return								; if not, branch
 		cmpi.b	#GameModeID_LevelSelectScreen,(Game_mode_last).w		; is the level loaded from Level Select?
 		beq.s	.return								; if yes, branch
@@ -443,10 +443,10 @@ SpawnLevelMainSprites_SpawnPowerup:
 
 		; check status
 		moveq	#signextendB( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),d1
 
 		move.b	(Saved_status_secondary).w,d0
@@ -473,10 +473,10 @@ SpawnLevelMainSprites_SpawnPowerup:
 
 		; sets Status_Shield, Status_FireShield, Status_LtngShield, and Status_BublShield to 0
 		andi.b	#~( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),status_secondary(a1)
 
 		bset	#status_secondary.shield,status_secondary(a1)
@@ -492,10 +492,10 @@ SpawnLevelMainSprites_SpawnPowerup:
 
 		; sets Status_Shield, Status_FireShield, Status_LtngShield, and Status_BublShield to 0
 		andi.b	#~( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),status_secondary(a1)
 
 		bset	#status_secondary.shield,status_secondary(a1)
@@ -511,10 +511,10 @@ SpawnLevelMainSprites_SpawnPowerup:
 
 		; sets Status_Shield, Status_FireShield, Status_LtngShield, and Status_BublShield to 0
 		andi.b	#~( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),status_secondary(a1)
 
 		bset	#status_secondary.shield,status_secondary(a1)
@@ -530,10 +530,10 @@ SpawnLevelMainSprites_SpawnPowerup:
 
 		; sets Status_Shield, Status_FireShield, Status_LtngShield, and Status_BublShield to 0
 		andi.b	#~( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),status_secondary(a1)
 
 		bset	#status_secondary.shield,status_secondary(a1)

@@ -348,8 +348,8 @@ Obj_ChainedStomper_Spikes:
 ; init
 ObjDat_ChainedStomper:	subObjMainData \
 				Obj_ChainedStomper.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.multi_sprite), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.multi_sprite), \
 				0, 424, 112, 4, $328, 0, FALSE, Map_ChainedStomper
 
 ObjDat_ChainedStomper_Spikes:	subObjData FALSE, FALSE, 0, FALSE, 32, 96, 5, 2, collision_type.npc.none, 0, 0

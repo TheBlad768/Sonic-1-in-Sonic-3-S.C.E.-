@@ -82,10 +82,10 @@ Obj_BigRing:
 
 		; lock both players, etc
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) | \
-			setBit(object_control.bit4) | \
-			setBit(object_control.ignore_walls) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) | \
+			bit2mask(object_control.bit4) | \
+			bit2mask(object_control.ignore_walls) \
 		),object_control(a1)
 
 		; check fly
@@ -103,10 +103,10 @@ Obj_BigRing:
 
 		; lock both players, etc
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) | \
-			setBit(object_control.bit4) | \
-			setBit(object_control.ignore_walls) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) | \
+			bit2mask(object_control.bit4) | \
+			bit2mask(object_control.ignore_walls) \
 		),object_control(a1)
 
 .create
@@ -276,10 +276,10 @@ Obj_BigRing_Flash:
 
 		; set status
 		moveq	#signextendB( \
-			setBit(status_secondary.shield) | \
-			setBit(status_secondary.fire_shield) | \
-			setBit(status_secondary.lightning_shield) | \
-			setBit(status_secondary.bubble_shield) \
+			bit2mask(status_secondary.shield) | \
+			bit2mask(status_secondary.fire_shield) | \
+			bit2mask(status_secondary.lightning_shield) | \
+			bit2mask(status_secondary.bubble_shield) \
 		),d0
 
 		and.b	(Player_1+status_secondary).w,d0

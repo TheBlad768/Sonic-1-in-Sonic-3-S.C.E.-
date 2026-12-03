@@ -21,7 +21,7 @@ Obj_LavaWall:
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
 		bset	#shield_reaction.fire_shield,shield_reaction(a0)
 		move.b	#collision_type.npc.hurt,collision_type(a0)			; set lava wall collision type
-		move.w	#bytes_to_word(64/2,128/2),collision_height(a0)			; set height and width collision
+		move.w	#makeWord(64/2,128/2),collision_height(a0)			; set height and width collision
 
 		; set
 		moveq	#1,d0
@@ -129,8 +129,8 @@ Obj_LavaWall:
 ; init
 ObjDat_LavaWall:	subObjMainData \
 				Obj_LavaWall.action, \
-					setBit(render_flags.level) | \
-					setBit(render_flags.multi_sprite), \
+					bit2mask(render_flags.level) | \
+					bit2mask(render_flags.multi_sprite), \
 				0, 64, 180, 1, $36D, 3, FALSE, Map_LavaWall
 ; ---------------------------------------------------------------------------
 

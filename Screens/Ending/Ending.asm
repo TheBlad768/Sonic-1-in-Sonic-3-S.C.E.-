@@ -60,7 +60,7 @@ EndingScreen:
 
 		btst	#button_C,(Ctrl_1_held).w					; is C button held?
 		beq.s	.cnotheld							; if not, branch
-		move.w	#$8C89,VDP_control_port-VDP_control_port(a6)			; set shadow/highlight mode
+		move.w	#regMode4(MODE_H40|SHADOWHILITE_ON|INTERLACE_OFF),VDP_control_port-VDP_control_port(a6)	; set shadow/highlight mode ; warning: don't overwrite a6
 
 .cnotheld
 		btst	#button_A,(Ctrl_1_held).w					; is A button held?
@@ -71,8 +71,8 @@ EndingScreen:
 	endif
 
 		; reset water
-		move.w	#$8A00+255,(H_int_counter_command).w				; set palette change position (for water)
-		move.w	(H_int_counter_command).w,VDP_control_port-VDP_control_port(a6)
+		move.w	#regHIntLine(gameplay_plane_height-1),(H_int_counter_command).w	; set palette change position (for water)
+		move.w	(H_int_counter_command).w,VDP_control_port-VDP_control_port(a6)	; last use a6 here
 
 		; load general art
 		lea	PLC_Ending(pc),a5
@@ -105,7 +105,7 @@ EndingScreen:
 		bne.s	.noemer								; if not, branch
 
 		; with emeralds
-		move.l	#words_to_long(0,$500),(Level_data_addr_RAM.xstart).w		; camerax (with emeralds)
+		move.l	#makeLong(0,$500),(Level_data_addr_RAM.xstart).w		; camerax (with emeralds)
 		move.w	#$620-$20,d0
 		move.w	d0,(Level_data_addr_RAM.SonLoc).w				; xpos (with emeralds)
 		move.w	d0,(Level_data_addr_RAM.KnuxLoc).w				; xpos (with emeralds)
@@ -161,7 +161,7 @@ EndingScreen:
 		bset	#status.player.x_flip,status(a1)				; make Sonic face left
 		move.w	#-$600,ground_vel(a1)						; set Sonic's speed
 		st	(Ctrl_1_locked).w						; lock controls
-		move.w	#bytes_to_word(btnL,0),(Ctrl_1_logical).w			; move Sonic to the left
+		move.w	#makeWord(btnL,0),(Ctrl_1_logical).w				; move Sonic to the left
 
 		; p2
 		lea	(Player_2).w,a1							; a1=character
@@ -171,7 +171,7 @@ EndingScreen:
 		bset	#status.player.x_flip,status(a1)				; make Tails face left
 		move.w	#-$600,ground_vel(a1)						; set Tails's speed
 		st	(Ctrl_2_locked).w						; lock controls
-		move.w	#bytes_to_word(btnL,0),(Ctrl_2_logical).w			; move Tails to the left
+		move.w	#makeWord(btnL,0),(Ctrl_2_logical).w				; move Tails to the left
 		move.w	#$12,(Tails_CPU_routine).w					; disable CPU
 
 .notp2
@@ -220,7 +220,7 @@ EndingScreen:
 		clr.b	(Restart_level_flag).w
 
 		; set
-		move.w	#bytes_to_word((palette_line_0>>8),64-1),(Palette_fade_info).w	; set fade info and fade count
+		move.w	#makeWord((palette_line_0>>8),64-1),(Palette_fade_info).w	; set fade info and fade count
 		clr.w	(Pal_fade_delay).w
 
 .allemlds_loop
@@ -324,7 +324,7 @@ Obj_SonicEnding:
 		bne.w	.dplc
 		move.l	#.waitradanim,code_addr(a0)
 		sfx	sfx_MechaTransform						; play sfx
-		move.w	#bytes_to_word(0,1),anim(a0)					; use "radiance" animation and reset animate
+		move.w	#makeWord(0,1),anim(a0)						; use "radiance" animation and reset animate
 
 		; load chaos emeralds objects
 		jsr	(Create_New_Object).w
@@ -530,10 +530,10 @@ Obj_EndChaos:
 		move.l	#.circular,code_addr(a1)
 		move.l	#Map_ECha,mappings_addr(a1)
 		move.w	#make_art_tile($3C5,0,TRUE),art_tile(a1)
-		move.b	#setBit(render_flags.level),render_flags(a1)			; use screen coordinates
+		move.b	#bit2mask(render_flags.level),render_flags(a1)			; use screen coordinates
 		move.w	x_pos(a0),x_pos(a1)
 		move.w	y_pos(a0),y_pos(a1)
-		move.l	#bytes_word_to_long(16/2,16/2,priority_1),height_pixels(a0)	; set height, width and priority
+		move.l	#makeLongBW(16/2,16/2,priority_1),height_pixels(a0)		; set height, width and priority
 		move.b	d2,mapping_frame(a1)
 		addq.b	#1,d2
 		move.b	d3,angle(a1)

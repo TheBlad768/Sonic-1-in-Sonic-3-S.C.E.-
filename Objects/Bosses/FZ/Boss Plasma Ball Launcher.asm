@@ -87,7 +87,7 @@ Obj_BossFinal_Plasma:
 ; ---------------------------------------------------------------------------
 
 .defeated
-		move.w	#bytes_to_word(16/2,16/2),bossexplosion.xoffset(a0)		; set x offset range and y offset range
+		move.w	#makeWord(16/2,16/2),bossexplosion.xoffset(a0)			; set x offset range and y offset range
 
 		; create explosions
 		jsr	(CreateBossExplosion).l

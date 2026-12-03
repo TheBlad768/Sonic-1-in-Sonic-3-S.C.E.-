@@ -232,7 +232,7 @@ BreakableWall_FragSpd2:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_BreakableWall:	subObjMainData Obj_BreakableWall.main, setBit(render_flags.level), 0, 64, 32, 5, $398, 2, FALSE, Map_BreakableWall
+ObjDat_BreakableWall:	subObjMainData Obj_BreakableWall.main, bit2mask(render_flags.level), 0, 64, 32, 5, $398, 2, FALSE, Map_BreakableWall
 ; ---------------------------------------------------------------------------
 
 		; mappings

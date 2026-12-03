@@ -32,7 +32,7 @@ Obj_BreakablePole:
 		; init
 		movem.l	ObjDat_BreakablePole(pc),d0-d3					; copy data to d0-d3
 		movem.l	d0-d3,code_addr(a0)						; set data from d0-d3 to current object
-		move.l	#words_to_long(24,36),breakablepole.ysub(a0)
+		move.l	#makeLong(24,36),breakablepole.ysub(a0)
 
 		; set time
 		moveq	#$F,d0
@@ -84,7 +84,7 @@ Obj_BreakablePole:
 		beq.s	.notp1
 
 		andi.b	#~( \
-			setBit(object_control.lock_control) \
+			bit2mask(object_control.lock_control) \
 		),(Player_1+object_control).w
 
 .notp1
@@ -92,7 +92,7 @@ Obj_BreakablePole:
 		beq.s	.notp2
 
 		andi.b	#~( \
-			setBit(object_control.lock_control) \
+			bit2mask(object_control.lock_control) \
 		),(Player_2+object_control).w
 
 .notp2
@@ -115,7 +115,7 @@ Obj_BreakablePole:
 		; move up
 		move.w	y_pos(a0),d0
 		sub.w	breakablepole.ysub(a0),d0
-		btst	#button_up+setBit(3),d1						; is "up" pressed?
+		btst	#button_up+bit2mask(3),d1					; is "up" pressed?
 		beq.s	.movedown							; if not, branch
 		subq.w	#1,y_pos(a1)							; move Sonic up
 		cmp.w	y_pos(a1),d0
@@ -124,7 +124,7 @@ Obj_BreakablePole:
 
 .movedown
 		add.w	breakablepole.yadd(a0),d0
-		btst	#button_down+setBit(3),d1					; is "down" pressed?
+		btst	#button_down+bit2mask(3),d1					; is "down" pressed?
 		beq.s	.letgo								; if not, branch
 		addq.w	#1,y_pos(a1)							; move Sonic down
 		cmp.w	y_pos(a1),d0
@@ -139,7 +139,7 @@ Obj_BreakablePole:
 		bclr	d2,(WindTunnel_holding_flag).w					; enable wind tunnel
 
 		andi.b	#~( \
-			setBit(object_control.lock_control) \
+			bit2mask(object_control.lock_control) \
 		),object_control(a1)
 
 		btst	#6,subtype.byte(a0)						; $40?
@@ -210,7 +210,7 @@ Obj_BreakablePole:
 		move.w	d0,x_pos(a1)
 		bclr	#status.player.x_flip,status(a1)
 		move.b	#AniIDSonAni_Hang,anim(a1)					; set player's animation to "hanging" ($11)
-		move.b	#setBit(object_control.lock_control),object_control(a1)		; lock controls
+		move.b	#bit2mask(object_control.lock_control),object_control(a1)	; lock controls
 		bset	d2,(WindTunnel_holding_flag).w					; disable wind tunnel
 		st	breakablepole_p1_attached.touch-breakablepole_p1_attached(a2)	; set "grab" flag
 		sfx	sfx_Grab,1							; play grab sound
@@ -218,7 +218,7 @@ Obj_BreakablePole:
 ; =============== S U B R O U T I N E =======================================
 
 ; init
-ObjDat_BreakablePole:		subObjMainData Obj_BreakablePole.action, setBit(render_flags.level), 0, 64, 16, 4, $3DE, 2, FALSE, Map_BreakablePole
+ObjDat_BreakablePole:		subObjMainData Obj_BreakablePole.action, bit2mask(render_flags.level), 0, 64, 16, 4, $3DE, 2, FALSE, Map_BreakablePole
 ; ---------------------------------------------------------------------------
 
 		; mappings

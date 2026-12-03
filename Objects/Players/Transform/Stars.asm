@@ -49,7 +49,7 @@ Obj_SuperSonicKnux_Stars:
 
 		; set
 		clr.b	mapping_frame(a0)
-		move.w	#bytes_to_word(0,1),superSonicKnux_stars.flag1(a0)		; clear superSonicKnux_stars.flag1 and set superSonicKnux_stars.flag2
+		move.w	#makeWord(0,1),superSonicKnux_stars.flag1(a0)			; clear superSonicKnux_stars.flag1 and set superSonicKnux_stars.flag2
 		rts
 ; ---------------------------------------------------------------------------
 
@@ -233,12 +233,12 @@ Obj_HyperSonic_Stars:
 ; init
 ObjDat_SuperSonicKnux_Stars:		subObjMainData \
 				Obj_SuperSonicKnux_Stars.main, \
-					setBit(render_flags.level), \
+					bit2mask(render_flags.level), \
 				0, 48, 48, 1, ArtTile_Shield, 0, FALSE, Map_SuperSonic_Stars
 
 ObjDat_HyperSonic_Stars:		subObjMainData \
 				Obj_HyperSonic_Stars.child, \
-					setBit(render_flags.level), \
+					bit2mask(render_flags.level), \
 				0, 48, 48, 1, ArtTile_Shield, 0, FALSE, Map_HyperSonicStars
 ; ---------------------------------------------------------------------------
 

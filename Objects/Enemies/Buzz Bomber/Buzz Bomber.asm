@@ -59,7 +59,7 @@ Obj_BuzzBomber:
 		moveq	#28,d0
 		add.w	y_pos(a0),d0
 		move.w	d0,y_pos(a1)
-		move.l	#words_to_long($200,$200),x_vel(a1)				; move missile to the right, downwards
+		move.l	#makeLong($200,$200),x_vel(a1)					; move missile to the right, downwards
 		moveq	#20,d0
 		btst	#status.npc.x_flip,status(a0)					; is Buzz Bomber facing	left?
 		bne.s	.noflip2							; if not, branch
@@ -126,8 +126,8 @@ Obj_Missile:
 		bset	#shield_reaction.all_shields,shield_reaction(a0)		; bounce off all shields
 
 		andi.b	#( \
-			setBit(status.npc.x_flip) | \
-			setBit(status.npc.y_flip) \
+			bit2mask(status.npc.x_flip) | \
+			bit2mask(status.npc.y_flip) \
 		),status(a0)
 
 		move.l	#.wait,code_addr(a0)

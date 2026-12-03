@@ -30,7 +30,7 @@ Obj_MovingBlock:
 		; init
 		move.l	#Map_MovingBlock,d2
 		move.w	#make_art_tile($562,2,FALSE),d1
-		move.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
 		moveq	#48/2,d0							; height and y_radius
 
 		; check level

@@ -65,15 +65,15 @@ Tails_Index: offsetTable
 
 Tails_Init:										; Routine 0
 		addq.b	#2,routine(a0)							; => Tails_Control
-		move.w	#bytes_to_word(30/2,18/2),y_radius(a0)				; set y_radius and x_radius ; this sets Tails's collision height (2*pixels)
+		move.w	#makeWord(30/2,18/2),y_radius(a0)				; set y_radius and x_radius ; this sets Tails's collision height (2*pixels)
 		move.w	y_radius(a0),default_y_radius(a0)				; set default_y_radius and default_x_radius
 		move.l	#Map_Tails,mappings_addr(a0)
-		move.l	#bytes_word_to_long(48/2,48/2,priority_2),height_pixels(a0)	; set height, width and priority
+		move.l	#makeLongBW(48/2,48/2,priority_2),height_pixels(a0)		; set height, width and priority
 
 		; use screen coordinates
 		move.b	#( \
-			setBit(render_flags.level) | \
-			setBit(render_flags.on_screen) \
+			bit2mask(render_flags.level) | \
+			bit2mask(render_flags.on_screen) \
 		),render_flags(a0)
 
 		move.b	#PlayerID_Tails,character_id(a0)
@@ -87,7 +87,7 @@ Tails_Init:										; Routine 0
 
 		; only happens when not starting at a checkpoint:
 		move.w	#make_art_tile(ArtTile_Player_2,0,FALSE),art_tile(a0)
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a0)
+		move.w	#makeWord($C,$D),top_solid_bit(a0)
 
 		cmpi.b	#2,(Special_bonus_entry_flag).w
 		beq.s	Tails_Init_Continued
@@ -198,8 +198,8 @@ loc_13872:
 		movem.l	a4-a6,-(sp)
 
 		moveq	#signextendB( \
-			setBit(status.player.in_air) | \
-			setBit(status.player.rolling) \
+			bit2mask(status.player.in_air) | \
+			bit2mask(status.player.rolling) \
 		),d0
 
 		and.b	status(a0),d0
@@ -232,7 +232,7 @@ loc_1388C:
 		bsr.w	Tails_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.plc								; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
 
 .plc
 		bsr.w	Tails_Load_PLC
@@ -240,8 +240,8 @@ loc_1388C:
 .touch
 
 		moveq	#signextendB( \
-			setBit(object_control.ignore_touch) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.ignore_touch) | \
+			bit2mask(object_control.no_interaction) \
 		),d0
 
 		and.b	object_control(a0),d0
@@ -361,9 +361,9 @@ off_139EC: offsetTable
 loc_13A10:
 		tst.b	(Tails_CPU_star_post_flag).w
 		bne.s	loc_13AF4
-		cmpi.w	#bytes_to_word(LevelID_LZ,ACT_4),(Current_zone_and_act).w	; is LZ4?
+		cmpi.w	#makeWord(LevelID_LZ,ACT_4),(Current_zone_and_act).w		; is LZ4?
 		beq.s	loc_13B12							; if yes, branch
-		cmpi.w	#bytes_to_word(LevelID_SBZ,ACT_3),(Current_zone_and_act).w	; is FZ?
+		cmpi.w	#makeWord(LevelID_SBZ,ACT_3),(Current_zone_and_act).w		; is FZ?
 		beq.s	loc_13B12							; if yes, branch
 
 loc_13AF4:
@@ -394,7 +394,7 @@ Tails_Catch_Up_Flying:
 		bmi.s	locret_13B1E							; branch if object collisions are disabled for Sonic
 
 		moveq	#signextendB( \
-			setBit(status.player.prevent_tails_respawn) \
+			bit2mask(status.player.prevent_tails_respawn) \
 		),d0
 
 		and.b	status(a1),d0
@@ -424,12 +424,12 @@ loc_13B78:
 		move.w	d0,ground_vel(a0)
 		move.b	d0,flip_type(a0)
 		move.b	d0,double_jump_flag(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		move.b	#30,air_left(a0)
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
 		move.b	d0,flips_remaining(a0)
@@ -459,11 +459,11 @@ Tails_FlySwim_Unknown:
 		move.w	#2,(Tails_CPU_routine).w
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		clr.w	x_pos(a0)
 		clr.w	y_pos(a0)
 		move.b	#(8*60)/2,double_jump_property(a0)
@@ -472,7 +472,7 @@ Tails_FlySwim_Unknown:
 
 loc_13C3A:
 		move.b	#(8*60)/2,double_jump_property(a0)
-		ori.b	#setBit(status.player.in_air),status(a0)
+		ori.b	#bit2mask(status.player.in_air),status(a0)
 		bsr.w	Tails_Set_Flying_Animation
 		clr.w	(Tails_CPU_flight_timer).w
 
@@ -547,8 +547,8 @@ loc_13CD2:
 		clr.b	anim(a0)							; AniIDSonAni_Walk
 		clr.l	x_vel(a0)
 		clr.w	ground_vel(a0)
-		andi.b	#setBit(status.player.underwater),status(a0)
-		ori.b	#setBit(status.player.in_air),status(a0)
+		andi.b	#bit2mask(status.player.underwater),status(a0)
+		ori.b	#bit2mask(status.player.in_air),status(a0)
 		clr.w	move_lock(a0)
 		andi.w	#drawing_mask,art_tile(a0)
 		tst.b	art_tile(a1)
@@ -563,8 +563,8 @@ loc_13D34:
 loc_13D42:
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
 		rts
@@ -578,11 +578,11 @@ loc_13D4A:
 		clr.w	spin_dash_counter(a0)
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		move.b	#AniIDTailsAni_Flying,anim(a0)
 		rts
 ; ---------------------------------------------------------------------------
@@ -634,8 +634,8 @@ loc_13DF2:
 		neg.w	d2
 		cmpi.w	#48,d2
 		blo.s	loc_13E0A
-		andi.w	#bytes_to_word(btnUD+btnABCS,btnUD+btnABCS),d1
-		ori.w	#bytes_to_word(btnL,btnL),d1
+		andi.w	#makeWord(btnUD+btnABCS,btnUD+btnABCS),d1
+		ori.w	#makeWord(btnL,btnL),d1
 
 loc_13E0A:
 		tst.w	ground_vel(a0)
@@ -651,8 +651,8 @@ loc_13E0A:
 loc_13E26:
 		cmpi.w	#48,d2
 		blo.s	loc_13E34
-		andi.w	#bytes_to_word(btnUD+btnABCS,btnUD+btnABCS),d1
-		ori.w	#bytes_to_word(btnR,btnR),d1
+		andi.w	#makeWord(btnUD+btnABCS,btnUD+btnABCS),d1
+		ori.w	#makeWord(btnR,btnR),d1
 
 loc_13E34:
 		tst.w	ground_vel(a0)
@@ -675,7 +675,7 @@ loc_13E50:
 loc_13E64:
 		tst.b	(Tails_CPU_auto_jump_flag).w
 		beq.s	loc_13E7C
-		ori.w	#bytes_to_word(btnABC,0),d1
+		ori.w	#makeWord(btnABC,0),d1
 		btst	#status.player.in_air,status(a0)				; is the player in the air?
 		bne.s	loc_13EB8							; if yes, branch
 		clr.b	(Tails_CPU_auto_jump_flag).w
@@ -701,7 +701,7 @@ loc_13E9C:
 		bne.s	loc_13EB8
 		cmpi.b	#AniIDSonAni_Duck,anim(a0)
 		beq.s	loc_13EB8
-		ori.w	#bytes_to_word(btnABC,btnABC),d1
+		ori.w	#makeWord(btnABC,btnABC),d1
 		move.b	#1,(Tails_CPU_auto_jump_flag).w
 
 loc_13EB8:
@@ -725,11 +725,11 @@ sub_13ECA:
 		move.w	#2,(Tails_CPU_routine).w
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		move.w	#$7F00,x_pos(a0)						; move offscreen
 		clr.w	y_pos(a0)
 		clr.b	double_jump_flag(a0)
@@ -787,18 +787,18 @@ loc_13F40:
 		bset	#status.player.x_flip,status(a0)
 
 loc_13F74:
-		move.w	#bytes_to_word(btnDn,btnDn),(Ctrl_2_logical).w
+		move.w	#makeWord(btnDn,btnDn),(Ctrl_2_logical).w
 		moveq	#$7F,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		beq.s	loc_13FA4
 		cmpi.b	#AniIDSonAni_Duck,anim(a0)
 		bne.s	locret_13FBE
-		move.w	#bytes_to_word(btnDn+btnABC,btnDn+btnABC),(Ctrl_2_logical).w
+		move.w	#makeWord(btnDn+btnABC,btnDn+btnABC),(Ctrl_2_logical).w
 		rts
 ; ---------------------------------------------------------------------------
 
 loc_13F94:
-		move.w	#bytes_to_word(btnDn,btnDn),(Ctrl_2_logical).w
+		move.w	#makeWord(btnDn,btnDn),(Ctrl_2_logical).w
 		moveq	#$7F,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_13FB2
@@ -812,7 +812,7 @@ loc_13FA4:
 loc_13FB2:
 		andi.b	#$1F,d0
 		bne.s	locret_13FBE
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 
 locret_13FBE:
 		rts
@@ -821,8 +821,8 @@ locret_13FBE:
 loc_13FC2:
 		move.b	#1,double_jump_flag(a0)
 		move.b	#(8*60)/2,double_jump_property(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
-		move.l	#words_to_long($100,0),x_vel(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
+		move.l	#makeLong($100,0),x_vel(a0)
 		clr.w	ground_vel(a0)
 		lea	(Player_1).w,a1							; a1=character
 		bsr.w	sub_1459E
@@ -835,7 +835,7 @@ loc_13FFA:
 		moveq	#$1F,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_14016
-		ori.w	#bytes_to_word(btnR,btnR),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnR,btnR),(Ctrl_2_logical).w
 
 loc_14016:
 		lea	(Flying_carrying_Sonic_flag).w,a2
@@ -847,7 +847,7 @@ loc_14016:
 		clr.b	anim(a0)							; AniIDSonAni_Walk
 		clr.l	x_vel(a0)
 		clr.w	ground_vel(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		clr.w	move_lock(a0)
 		andi.w	#drawing_mask,art_tile(a0)
 		tst.b	art_tile(a1)
@@ -872,7 +872,7 @@ loc_1408A:
 		moveq	#$F,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_140AC
-		ori.w	#bytes_to_word(btnR+btnABC,btnR+btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnR+btnABC,btnR+btnABC),(Ctrl_2_logical).w
 
 loc_140AC:
 		tst.b	render_flags(a0)						; is the player visible on the screen?
@@ -897,7 +897,7 @@ loc_140C6:
 loc_140CE:
 		move.b	#1,double_jump_flag(a0)
 		move.b	#(8*60)/2,double_jump_property(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		clr.l	x_vel(a0)
 		clr.w	ground_vel(a0)
 		lea	(Player_1).w,a1							; a1=character
@@ -912,7 +912,7 @@ loc_14106:
 		moveq	#7,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_14128
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 
 loc_14128:
 		move.w	(Camera_Y_pos).w,d0
@@ -948,7 +948,7 @@ loc_14164:
 		cmpi.b	#192,(Tails_CPU_auto_fly_timer).w
 		blo.s	loc_141D2
 		clr.b	(Tails_CPU_auto_fly_timer).w
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 		bra.s	loc_141D2
 ; ---------------------------------------------------------------------------
 
@@ -959,7 +959,7 @@ loc_14198:
 		cmpi.b	#32,(Tails_CPU_auto_fly_timer).w
 		blo.s	loc_141D2
 		clr.b	(Tails_CPU_auto_fly_timer).w
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 		bra.s	loc_141D2
 ; ---------------------------------------------------------------------------
 
@@ -968,7 +968,7 @@ loc_141BA:
 		cmpi.b	#88,(Tails_CPU_auto_fly_timer).w
 		blo.s	loc_141D2
 		clr.b	(Tails_CPU_auto_fly_timer).w
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 
 loc_141D2:
 		moveq	#btnLR,d0
@@ -986,7 +986,7 @@ loc_141E2:
 loc_141F2:
 		move.b	#1,double_jump_flag(a0)
 		move.b	#(8*60)/2,double_jump_property(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		clr.l	x_vel(a0)
 		clr.w	ground_vel(a0)
 		move.w	#$1C,(Tails_CPU_routine).w
@@ -998,7 +998,7 @@ loc_1421C:
 		moveq	#7,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_1423E
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 
 loc_1423E:
 		move.w	(Camera_Y_pos).w,d0
@@ -1019,8 +1019,8 @@ loc_14254:
 loc_1425C:
 		move.b	#1,double_jump_flag(a0)
 		move.b	#(8*60)/2,double_jump_property(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
-		move.l	#words_to_long($100,0),x_vel(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
+		move.l	#makeLong($100,0),x_vel(a0)
 		clr.w	ground_vel(a0)
 		move.w	#$22,(Tails_CPU_routine).w
 
@@ -1030,7 +1030,7 @@ loc_14286:
 		moveq	#$1F,d0
 		and.b	(Level_frame_counter.byte).w,d0
 		bne.s	loc_142A2
-		ori.w	#bytes_to_word(btnR,btnR),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnR,btnR),(Ctrl_2_logical).w
 
 loc_142A2:
 		btst	#status.player.in_air,status(a0)				; is the player in the air?
@@ -1040,7 +1040,7 @@ loc_142A2:
 		clr.b	anim(a0)							; AniIDSonAni_Walk
 		clr.l	x_vel(a0)
 		clr.w	ground_vel(a0)
-		move.b	#setBit(status.player.in_air),status(a0)
+		move.b	#bit2mask(status.player.in_air),status(a0)
 		clr.w	move_lock(a0)
 		andi.w	#drawing_mask,art_tile(a0)
 
@@ -1068,7 +1068,7 @@ loc_142E2:
 		clr.b	(Tails_CPU_auto_fly_timer).w
 
 loc_14328:
-		ori.w	#bytes_to_word(btnABC,btnABC),(Ctrl_2_logical).w
+		ori.w	#makeWord(btnABC,btnABC),(Ctrl_2_logical).w
 
 loc_1432E:
 		bra.s	loc_143AA
@@ -1152,17 +1152,17 @@ Tails_Carry_Sonic:
 		clr.b	anim_frame_timer(a1)
 		clr.b	(a2)
 		move.b	#18,1(a2)
-		andi.w	#bytes_to_word(btnDir,0),d0					; are buttons up, down, left or right being pressed?
+		andi.w	#makeWord(btnDir,0),d0						; are buttons up, down, left or right being pressed?
 		beq.s	loc_14410							; if not, branch
 		move.b	#60,1(a2)
 
 loc_14410:
-		btst	#button_left+setBit(3),d0					; is left being held?
+		btst	#button_left+bit2mask(3),d0					; is left being held?
 		beq.s	loc_1441C							; if not, branch
 		move.w	#-$200,x_vel(a1)
 
 loc_1441C:
-		btst	#button_right+setBit(3),d0					; is right being held?
+		btst	#button_right+bit2mask(3),d0					; is right being held?
 		beq.s	loc_14428							; if not, branch
 		move.w	#$200,x_vel(a1)
 
@@ -1170,7 +1170,7 @@ loc_14428:
 		move.w	#-$380,y_vel(a1)
 		bset	#status.player.in_air,status(a1)
 		move.b	#1,jumping(a1)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a1)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a1)
 		bset	#status.player.rolling,status(a1)
 
@@ -1210,16 +1210,16 @@ loc_14474:
 loc_14492:
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a1)
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) \
+			bit2mask(render_flags.x_flip) \
 		),status(a1)
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d0
 
 		and.b	status(a0),d0
@@ -1227,7 +1227,7 @@ loc_14492:
 		or.b	d0,status(a1)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_144BA							; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a1)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a1)
 
 loc_144BA:
 		subq.b	#1,anim_frame_timer(a1)
@@ -1314,10 +1314,10 @@ sub_1459E:
 		move.w	d0,y_pos(a1)
 
 		; set anim
-		move.w	#bytes_to_word(AniIDSonAni_Carry,AniIDSonAni_Walk),d0		; put Sonic in his falling animation
+		move.w	#makeWord(AniIDSonAni_Carry,AniIDSonAni_Walk),d0		; put Sonic in his falling animation
 		cmpi.b	#PlayerID_Knuckles,character_id(a1)				; is character Knuckles?
 		bne.s	.set								; if not, branch
-		move.w	#bytes_to_word(AniIDKnuxAni_Carry,AniIDSonAni_Walk),d0		; put Knuckles in his falling animation
+		move.w	#makeWord(AniIDKnuxAni_Carry,AniIDSonAni_Walk),d0		; put Knuckles in his falling animation
 
 .set
 		move.w	d0,anim(a1)
@@ -1325,8 +1325,8 @@ sub_1459E:
 		clr.b	anim_frame(a1)
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_animation) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_animation) \
 		),object_control(a1)
 
 		bset	#status.player.in_air,status(a1)
@@ -1338,16 +1338,16 @@ sub_1459E:
 		clr.b	spin_dash_flag(a1)
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a1)
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) \
+			bit2mask(render_flags.x_flip) \
 		),status(a1)
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d0
 
 		and.b	status(a0),d0
@@ -1360,7 +1360,7 @@ sub_1459E:
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	locret_14630							; if not, branch
 		subi.w	#56,y_pos(a1)
-		eori.b	#setBit(render_flags.y_flip),render_flags(a1)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a1)
 
 locret_14630:
 		rts
@@ -1408,7 +1408,7 @@ loc_1469C:
 		asr.w	y_vel(a0)
 		asr.w	y_vel(a0)
 		beq.s	locret_14638
-		move.w	#bytes_to_word(1,0),anim(a6)					; splash animation, write 1 to anim and clear prev_anim
+		move.w	#makeWord(1,0),anim(a6)						; splash animation, write 1 to anim and clear prev_anim
 		sfx	sfx_Splash,1							; splash sound
 ; ---------------------------------------------------------------------------
 
@@ -1448,7 +1448,7 @@ loc_14718:
 		beq.w	locret_14638							; if so, branch
 		tst.w	y_vel(a0)
 		beq.w	locret_14638
-		move.w	#bytes_to_word(1,0),anim(a6)					; splash animation, write 1 to anim and clear prev_anim
+		move.w	#makeWord(1,0),anim(a6)						; splash animation, write 1 to anim and clear prev_anim
 		cmpi.w	#-$1000,y_vel(a0)
 		bgt.s	loc_1473E
 		move.w	#-$1000,y_vel(a0)
@@ -2441,7 +2441,7 @@ Tails_ChkRoll:
 
 Tails_DoRoll:
 		bset	#status.player.rolling,status(a0)
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a0)					; enter roll animation
 		addq.w	#1,y_pos(a0)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
@@ -2514,7 +2514,7 @@ loc_1504C:
 		bne.s	locret_150D0
 	endif
 
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a0)					; use "jumping" animation
 		bset	#status.player.rolling,status(a0)
 		move.b	y_radius(a0),d0
@@ -2635,8 +2635,8 @@ Tails_Transform:
 		move.w	#(1*60)-1,(Super_frame_count).w
 
 		move.b	#( \
-			setBit(object_control.lock_control) | \
-			setBit(object_control.no_interaction) \
+			bit2mask(object_control.lock_control) | \
+			bit2mask(object_control.no_interaction) \
 		),object_control(a0)
 
 		move.b	#AniIDTailsAni_Transform,anim(a0)				; enter 'transformation' animation
@@ -2700,7 +2700,7 @@ locret_1527A:
 loc_1527C:
 		btst	#button_down,(Ctrl_2_held_logical).w
 		bne.w	loc_15332
-		move.w	#bytes_to_word(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
+		move.w	#makeWord(28/2,14/2),y_radius(a0)				; set y_radius and x_radius
 		move.b	#AniIDSonAni_Roll,anim(a0)
 		addq.w	#1,y_pos(a0)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
@@ -2777,7 +2777,7 @@ loc_1534A:
 		moveq	#btnABC,d0
 		and.b	(Ctrl_2_pressed_logical).w,d0
 		beq.s	loc_1537A
-		move.w	#bytes_to_word(AniIDSonAni_SpinDash,AniIDSonAni_Walk),anim(a0)
+		move.w	#makeWord(AniIDSonAni_SpinDash,AniIDSonAni_Walk),anim(a0)
 		sfx	sfx_Spindash
 		addi.w	#$200,spin_dash_counter(a0)
 		cmpi.w	#$800,spin_dash_counter(a0)
@@ -3324,7 +3324,7 @@ sub_15842:
 		bsr.s	Tails_Animate
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_15856							; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
 
 loc_15856:
 		bra.w	Tails_Load_PLC
@@ -3351,14 +3351,14 @@ loc_1588A:
 		bmi.s	loc_158FA
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d1
 
 		and.b	status(a0),d1
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		or.b	d1,render_flags(a0)
@@ -3427,7 +3427,7 @@ loc_158FA:
 loc_1591E:
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d2
 
 		and.b	status(a0),d2
@@ -3442,8 +3442,8 @@ loc_1592A:
 loc_15932:
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		eor.b	d1,d2
@@ -3521,14 +3521,14 @@ loc_159C8:
 		bne.s	loc_15A3C
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d1
 
 		and.b	status(a0),d1
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		or.b	d1,render_flags(a0)
@@ -3589,7 +3589,7 @@ loc_15A3C:
 		moveq	#0,d1
 
 		moveq	#signextendB( \
-			setBit(status.player.x_flip) \
+			bit2mask(status.player.x_flip) \
 		),d2
 
 		and.b	status(a0),d2
@@ -3609,15 +3609,15 @@ loc_15A72:
 loc_15A7A:
 
 		andi.b	#~( \
-			setBit(render_flags.x_flip) | \
-			setBit(render_flags.y_flip) \
+			bit2mask(render_flags.x_flip) | \
+			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
 		eor.b	d1,d2
 		or.b	d2,render_flags(a0)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	loc_15A92							; if not, branch
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)
 
 loc_15A92:
 		lsr.b	#3,d0

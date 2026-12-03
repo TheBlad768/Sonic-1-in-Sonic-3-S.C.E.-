@@ -151,5 +151,5 @@ GHZ3_Resize:
 		beq.s	.return3
 
 		; next zone
-		move.w	#bytes_to_word(LevelID_MZ,ACT_1),d0
+		move.w	#makeWord(LevelID_MZ,ACT_1),d0
 		jmp	(StartNewLevel).w
