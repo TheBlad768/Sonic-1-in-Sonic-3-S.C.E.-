@@ -69,9 +69,9 @@ Obj_MovingBlock:
 		move.w	x_pos(a0),movingblock.origX(a0)
 		move.w	y_pos(a0),movingblock.origY(a0)
 		andi.b	#$F,subtype.byte(a0)
-		move.l	#.platform,code_addr(a0)
+		move.l	#.main,code_addr(a0)
 
-.platform
+.main
 		move.w	x_pos(a0),-(sp)
 		moveq	#$F,d0
 		and.b	subtype.byte(a0),d0
