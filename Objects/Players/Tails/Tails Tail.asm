@@ -74,7 +74,11 @@ Obj_Tails_Tail:
 		beq.s	.dplc								; if not, branch
 		cmpi.b	#3,anim(a0)							; is this the Directional animation?
 		beq.s	.dplc								; if so, skip the mirroring
-		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)			; reverse the vertical mirror render_flag bit (On if Off beforehand and vice versa)
+
+		; reverse the vertical mirror render_flag bit (On if Off beforehand and vice versa)
+		eori.b	#( \
+			bit2mask(render_flags.y_flip) \
+		),render_flags(a0)
 
 .dplc
 		bsr.w	Tails_Tail_Load_PLC
