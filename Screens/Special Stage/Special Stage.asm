@@ -141,9 +141,13 @@ SpecialStageScreen:
 		moveq	#-1,d0
 		move.w	d0,(SpecialStage.wall_angle).w					; reset block frame
 		move.w	d0,(SpecialStage.spheres_left).w				; set -1 (0 = Got)
-		move.w	#$7FF,(Screen_Y_wrap_value).w
-		move.w	#$7F0,(Camera_Y_pos_mask).w
-		move.w	#$7F0,(Camera_target_max_Y_pos).w				; set level size for debug mode
+
+.level_size	:= $800
+
+		move.w	#.level_size-1,(Screen_Y_wrap_value).w
+		move.w	#(.level_size-1)&$FFF0,d0
+		move.w	d0,(Camera_Y_pos_mask).w
+		move.w	d0,(Camera_target_max_Y_pos).w					; set level size for debug mode
 		moveq	#1,d0
 		move.b	d0,(Update_HUD_ring_count).w					; update rings counter
 		move.b	d0,(Level_started_flag).w

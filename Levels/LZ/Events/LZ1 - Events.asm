@@ -13,10 +13,12 @@ LZ3_ForegroundInit:
 
 .first
 
+.level_size	:= $800
+
 		; set
-		move.w	#$7FF,(Screen_Y_wrap_value).w
-		move.w	#$7F0,(Camera_Y_pos_mask).w
-		move.w	#$3C,(Layout_row_index_mask).w					; set layout y size: $7FF
+		move.w	#.level_size-1,(Screen_Y_wrap_value).w
+		move.w	#(.level_size-1)&$FFF0,(Camera_Y_pos_mask).w
+		move.w	#((.level_size-1)>>(7-2))&$FFFC,(Layout_row_index_mask).w	; set layout y size: $7FF
 
 ; =============== S U B R O U T I N E =======================================
 
