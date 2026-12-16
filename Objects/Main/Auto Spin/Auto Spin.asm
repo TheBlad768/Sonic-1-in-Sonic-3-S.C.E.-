@@ -29,6 +29,8 @@ Obj_AutoSpin:
 		move.b	subtype.byte(a0),d0
 		btst	#2,d0
 		beq.s	AutoSpin_CheckX
+
+		; vertical
 		andi.w	#7,d0
 		move.b	d0,mapping_frame(a0)
 		andi.w	#3,d0

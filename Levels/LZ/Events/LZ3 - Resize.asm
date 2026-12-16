@@ -81,23 +81,28 @@ LZ3_Resize:
 Redraw_LZ3Chunks:
 
 		; normal chunks
-		lea	(Chunk_table+($C9*$80)).l,a1					; get $C9-$CA chunks
-		lea	-($C9*$80-$72*$80)(a1),a2					; get $72-$73 chunks
+		lea	.normal_data(pc),a1
 		bra.s	.redraw
 ; ---------------------------------------------------------------------------
 
 .alt_chunks
-		lea	(Chunk_table+($C9*$80)).l,a1					; get $C9-$CA chunks
-		lea	-($C9*$80-$BE*$80)(a1),a2					; get $BE-$BF chunks
+
+		; alternative chunks
+		lea	.alt_data(pc),a1
 
 .redraw
+		movea.l	(Level_layout_main_addr_FG_ROM).w,a2
+		lea	$FD0(a2),a2
 
-		set	.a,0
-
-	rept 4*2									; replace 2 chunks
-		movem.l	(a2)+,d0-d7
-		movem.l	d0-d7,.a(a1)							; copy $20 bytes
-		set	.a,.a + $20
-	endr
-
+		; set
+		move.l	(a1)+,(a2)+		; $FD4 and $FD6
+		move.l	(a1)+,(a2)		; $FD8 and $FDA
+		lea	$124(a2),a2
+		move.l	(a1)+,(a2)+		; $10FC and $10FE
+		move.l	(a1)+,(a2)		; $1100 and $1102
 		rts
+; ---------------------------------------------------------------------------
+
+.normal_data	dc.w $182, $186, $189, $18A, $187, $188, $18B, $18C
+
+.alt_data	dc.w 0, $24D, $250, $251, $24E, $24F, 0, 0

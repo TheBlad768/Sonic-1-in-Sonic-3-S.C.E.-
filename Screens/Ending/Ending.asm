@@ -255,7 +255,7 @@ EndingScreen:
 		; redraw fg screen
 		lea	(Plane_buffer).w,a0
 		movea.l	(Level_data_addr_RAM.16x16RAM).w,a2
-		movea.l	(Level_layout_addr2_ROM).w,a3
+		movea.l	(Level_layout_main_addr_FG_ROM).w,a3
 		move.w	#VRAM_Plane_A_Name_Table,d7					; PNT A base: $C000
 		jsr	(Refresh_FGPlaneScreenDirectHScroll).l
 
@@ -630,19 +630,25 @@ Obj_EndSTH:
 ; =============== S U B R O U T I N E =======================================
 
 Redraw_EndingChunks:
-		lea	(Chunk_table+(1*$80)).l,a1					; get $01-$06 chunks
-		lea	($2A*$80-1*$80)(a1),a2						; get $2A-$2F chunks
+		movea.l	(Level_layout_main_addr_FG_ROM).w,a1
+		lea	$5E4(a1),a1
 
-		; redraw
-
-		set	.a,0
-
-	rept 4*6									; replace 6 chunks
-		movem.l	(a2)+,d0-d7
-		movem.l	d0-d7,.a(a1)							; copy $20 bytes
-		set	.a,.a + $20
-	endr
-
+		; set
+		move.w	#$83,-4(a1)							; $5E4
+		move.l	#makeLong($89,$8A),(a1)+					; $5E8 and $5EA
+		move.w	#$90,(a1)							; $5EC
+		lea	$74(a1),a1							; $5EÑ+$74=$660
+		move.w	#$84,-4(a1)							; $65C
+		move.l	#makeLong($8B,$8C),(a1)+					; $660
+		move.w	#$91,(a1)							; $664
+		lea	$70(a1),a1							; $664+$70=$6D4
+		move.l	#makeLong($85,$86),(a1)+					; $6D4
+		move.l	#makeLong($8D,$8E),(a1)+					; $6D8
+		move.w	#$92,(a1)							; $6DC
+		lea	$70(a1),a1							; $6DC+$70=$74C
+		move.l	#makeLong($87,$88),(a1)+					; $74C and $74E
+		move.w	#$8F,(a1)							; $750
+		move.w	#$93,4(a1)							; $754
 		rts
 
 ; =============== S U B R O U T I N E =======================================

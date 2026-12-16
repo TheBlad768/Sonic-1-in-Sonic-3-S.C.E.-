@@ -25,7 +25,8 @@
 		; Art 1st 8x8 data, 2nd 8x8 data
 		; Blocks pointer, 1st 16x16 data, 2nd 16x16 data
 		; Chunks pointer, 1st 128x128 data, 2nd 128x128 data
-		; Layout pointer, 1st data, 2nd data
+		; Layout FG pointer, 1st data, 2nd data
+		; Layout BG pointer, 1st data, 2nd data
 		; Solid pointer, 1st data, 2nd data
 		; Objects pointer, 1st data, 2nd data
 		; Rings pointer, 1st data, 2nd data
@@ -39,7 +40,10 @@
 		Chunk_table, \
 		MZ_128x128_KosP, \
 		MZ1_128x128_KosP, \
-		MZ1_Layout_Unc, \
+		Chunk_table+$3F00, \
+		MZ1_Layout_FG_KosP, \
+		0, \
+		MZ1_Layout_BG_Unc, \
 		0, \
 		0, \
 		MZ_Solid_Unc, \
@@ -83,8 +87,8 @@
 		dc.b PalID_WaterKnuckles
 
 		; Players start location
-		binclude "Levels/MZ/Start Location/Sonic/1.bin"
-		binclude "Levels/MZ/Start Location/Knuckles/1.bin"
+		binclude "Levels/MZ/Start Location/Sonic/Act 1.bin"
+		binclude "Levels/MZ/Start Location/Knuckles/Act 1.bin"
 
 		; Debug Mode
 	if (GameDebug)&&(~~GameDebugAlt)
