@@ -587,25 +587,26 @@ BossBlock_BreakChunkBlock:
 		and.w	x_pos(a0),d3
 
 		; calc chunk pos
-		movea.l	(Level_layout_addr_ROM).w,a1
+		movea.l	(Level_layout_addr_FG_ROM).w,a1
 		move.w	d2,d0
 		lsr.w	#5,d0
 		and.w	(Layout_row_index_mask).w,d0
 		move.w	d3,d1
 		lsr.w	#3,d1
 		move.w	d1,d4
-		lsr.w	#4,d1
+		lsr.w	#3,d1
 		add.w	d1,d1								; chunk ID to word
-		add.w	8(a1,d0.w),d1
+		add.w	4(a1,d0.w),d1
 		adda.w	d1,a1
 		moveq	#0,d1
-		move.w	(a1),d1								; move 128*128 chunk ID to d1
+		move.w	(a1),d1								; move 64*64 chunk ID to d1
 		move.w	d1,d5								; save chunk id
-		lsl.w	#7,d1								; multiply by $80
+		lsl.w	#5,d1								; multiply by $20
 		move.w	d2,d0
-		andi.w	#$70,d0
+		lsr.w	d0
+		andi.w	#$18,d0
 		add.w	d0,d1
-		andi.w	#$E,d4
+		andi.w	#6,d4
 		add.w	d4,d1
 		movea.l	(Level_data_addr_RAM.128x128RAM).w,a1
 		adda.l	d1,a1
@@ -614,20 +615,27 @@ BossBlock_BreakChunkBlock:
 		tst.l	(a1)								; is empty block?
 		beq.s	.return								; if yes, branch
 		clr.l	(a1)								; clear top of block (32x16)
-		clr.l	$110(a1)							; clear bottom of block (32x16)
+		clr.l	(5*$20)-$18(a1)							; clear bottom of block (32x16)
+
+.start_chunk	:= $242
+.replace_chunk	:= 6
 
 		; check chunk
-		cmpi.w	#$D0,d5								; is it $D0 chunk?
+		cmpi.w	#.start_chunk,d5						; is it $242 chunk?
+		beq.s	.replace							; if yes, branch
+		cmpi.w	#.start_chunk+1,d5						; is it $243 chunk?
 		bne.s	.redraw								; if not, branch
 
+.replace
+
 		; replace block (32x16)
-		move.l	-(($D0*$80-4*$80)+$70)(a1),$110(a1)				; copy data from 4 chunk to $D0
+		move.l	-(((.start_chunk*$20)-(.replace_chunk*$20))+$18)(a1),((.replace_chunk-1)*$20)-$18(a1)	; copy data from 6-7 chunks to $242-$243
 
 .redraw
 		move.w	(Camera_Y_pos_copy).w,d0
 		addi.w	#screen_height-16,d0
 		move.w	d0,(Draw_delayed_position).w					; set up redraw memory
-		move.w	#(32/16)-1,(Draw_delayed_rowcount).w				; redraw only 4 tiles 8x8
+		move.w	#(32/block_height)-1,(Draw_delayed_rowcount).w			; redraw only 4 tiles 8x8
 		st	(Screen_event_flag).w						; set redraw flag
 
 		; create sprite boss block

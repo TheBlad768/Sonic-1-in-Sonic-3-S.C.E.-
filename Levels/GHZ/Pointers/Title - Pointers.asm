@@ -29,7 +29,8 @@ LevelLoadPointer_Title:
 		; Art 1st 8x8 data, 2nd 8x8 data
 		; Blocks pointer, 1st 16x16 data, 2nd 16x16 data
 		; Chunks pointer, 1st 128x128 data, 2nd 128x128 data
-		; Layout pointer, 1st data, 2nd data
+		; Layout FG pointer, 1st data, 2nd data
+		; Layout BG pointer, 1st data, 2nd data
 		; Solid pointer, 1st data, 2nd data
 		; Objects pointer, 1st data, 2nd data
 		; Rings pointer, 1st data, 2nd data
@@ -43,7 +44,10 @@ LevelLoadPointer_Title:
 		Chunk_table, \
 		GHZ_128x128_KosP, \
 		0, \
-		GHZ1_Layout_Unc, \
+		0, \
+		0, \
+		0, \
+		GHZ_Layout_BG_Unc, \
 		0, \
 		0, \
 		0, \

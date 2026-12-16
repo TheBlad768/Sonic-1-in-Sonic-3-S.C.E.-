@@ -18,7 +18,11 @@ Obj_AnimatedStillSprite:
 		; get
 		move.w	subtype(a0),d0
 		move.b	d0,anim(a0)							; set animation script id
-		lsl.w	#3,d0								; multiply by 8
+		add.w	d0,d0								; multiply by 10
+		move.w	d0,d1
+		add.w	d0,d0
+		add.w	d0,d0
+		add.w	d1,d0
 		lea	.index(pc,d0.w),a1
 		move.l	(a1)+,priority(a0)						; set priority and VRAM
 		move.w	(a1)+,height_pixels(a0)						; set height and width

@@ -275,6 +275,8 @@ Water_WaterSlides:
 		bne.s	locret_3F7A							; if not, branch
 		cmpi.b	#ACT_4,(Current_act).w						; check if level is SBZ3
 		beq.s	locret_3F7A							; if yes, branch
+		tst.w	(Debug_placement_mode).w					; is debug mode on?
+		bne.s	locret_3F7A							; if yes, branch
 
 		; check
 		lea	(Player_1).w,a1							; a1=character
@@ -292,14 +294,14 @@ sub_71E4:
 		bne.s	loc_3F6A							; if yes, branch
 
 		; calc current chunk
-		movea.l	(Level_layout_addr_ROM).w,a2
+		movea.l	(Level_layout_addr_FG_ROM).w,a2
 		move.w	y_pos(a1),d0
 		lsr.w	#5,d0								; division by $20
 		and.w	(Layout_row_index_mask).w,d0
 		move.w	x_pos(a1),d1
-		lsr.w	#7,d1								; division by $80
+		lsr.w	#6,d1								; division by $80
 		add.w	d1,d1								; chunk ID to word
-		add.w	8(a2,d0.w),d1
+		add.w	4(a2,d0.w),d1
 		adda.w	d1,a2
 		move.w	(a2),d0								; get chunk id
 

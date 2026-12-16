@@ -53,7 +53,8 @@ Obj_Waterfall:
 
 		; check
 		bclr	#high_priority_bit,art_tile(a0)					; low priority
-		tst.l	(Chunk_table+($73*$80+$20)).l					; is empty block? ($73 chunk)
+		movea.l	(Level_layout_main_addr_FG_ROM).w,a1
+		tst.w	$FD0(a1)							; is empty chunk?
 		bne.s	.anim								; if not, branch
 		bset	#high_priority_bit,art_tile(a0)					; high priority
 		bra.s	.anim

@@ -46,13 +46,19 @@ Slide_Speeds_Index: offsetTable
 		offsetTableEntry.w Slide_Speeds1					; 6 ; act 4 (unused)
 
 Slide_Speeds1:
-		dc.b $A, $A								; right
-Slide_Speeds2:
 		dc.b $A, $A, $A, $A, $A, $A						; right
-		dc.b -$A, -$A, -$A, -$A							; left
+Slide_Speeds1_end
+
+Slide_Speeds2:
+		dc.b $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A		; right
+		dc.b -$A, -$A, -$A, -$A, -$A, -$A, -$A, -$A				; left
+Slide_Speeds2_end
+
 Slide_Speeds3:
-		dc.b $A, $A, $A, $A, $A, $A, $B, $B, $B, $B, $B				; right
-		dc.b -$C, -$C, -$C, -$C, -$B, -$B, -$B, -$B, -$B, -$B, -$B		; left
+		dc.b $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $A, $B, $B, $B, $B, $B, $B, $B	; right
+		dc.b -$C, -$C, -$C, -$C, -$C, -$C, -$B, -$B, -$B, -$B, -$B, -$B, -$B, -$B, -$B, -$B	; left
+Slide_Speeds3_end
+
 	even
 
 ; ---------------------------------------------------------------------------
@@ -68,21 +74,33 @@ Slide_Chunks_Index: offsetTable
 		offsetTableEntry.w Slide_Chunks1_start					; act 4 (unused)
 
 Slide_Chunks1:
-		dc.w $7B, $7C								; right
+		dc.w $1AC, $1AD, $1AF, $1B0, $1B1, $22D					; right
 Slide_Chunks1_end
 		dc.w ((Slide_Chunks1_end-Slide_Chunks1)/2)-1
 Slide_Chunks1_start
 
 Slide_Chunks2:
-		dc.w $5F, $60, $64, $65, $66, $67					; right
-		dc.w $68, $69, $6A, $6B							; left
+		dc.w $14D, $14E, $150, $151, $152, $158, $164, $165, $167, $168, $169, $16A, $1B2, $1B3		; right
+		dc.w $171, $172, $173, $174, $175, $176, $177, $178						; left
 Slide_Chunks2_end
 		dc.w ((Slide_Chunks2_end-Slide_Chunks2)/2)-1
 Slide_Chunks2_start
 
 Slide_Chunks3:
-		dc.w $54, $55, $58, $59, $5A, $5B, $5F, $61, $62, $63, $64		; right
-		dc.w $65, $66, $67, $68, $70, $71, $72, $73, $BF, $C9, $CA		; left
+		dc.w $124, $125, $127, $128, $129, $12F, $139, $13A, $13D, $13E, $13F, $25E, $25F, $14F, $150, $152, $155, $15B, $15C, $15D	; right
+		dc.w $163, $164, $165, $168, $169, $16A, $182, $183, $184, $185, $186, $187, $188, $24D, $24E, $24F				; left
 Slide_Chunks3_end
 		dc.w ((Slide_Chunks3_end-Slide_Chunks3)/2)-1
 Slide_Chunks3_start
+
+	if (Slide_Speeds1_end-Slide_Speeds1) <> ((Slide_Chunks1_end-Slide_Chunks1)/2)
+		fatal "Chunks 1 data are not equal!"
+	endif
+
+	if (Slide_Speeds2_end-Slide_Speeds2) <> ((Slide_Chunks2_end-Slide_Chunks2)/2)
+		fatal "Chunks 2 data are not equal!"
+	endif
+
+	if (Slide_Speeds3_end-Slide_Speeds3) <> ((Slide_Chunks3_end-Slide_Chunks3)/2)
+		fatal "Chunks 3 data are not equal!"
+	endif
