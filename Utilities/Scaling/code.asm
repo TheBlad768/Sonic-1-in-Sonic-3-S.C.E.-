@@ -11,8 +11,6 @@ Scaling_8bppto4bpp:
 		move.w	(a2)+,d0	; $44DD to $4D
 		andi.w	#$0F0F,d0	; $040D
 		move.w	d0,d1
-		andi.w	#$000F,d0	; $000D
-		andi.w	#$0F00,d1	; $0400
 		lsr.w	#4,d1
 		or.b	d1,d0
 		move.b	d0,(a1)+
