@@ -43,7 +43,7 @@
 		Chunk_table+$3F00, \
 		MZ2_Layout_FG_KosP, \
 		0, \
-		MZ1_Layout_BG_Unc, \
+		MZ2_Layout_BG_Unc, \
 		0, \
 		0, \
 		MZ_Solid_Unc, \
