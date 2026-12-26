@@ -63,6 +63,8 @@ LZ1_BackgroundEvent:
 		moveq	#0,d1								; Camera_X_pos_BG_copy
 		moveq	#gameplay_plane_width/block_width,d6
 		bsr.w	Draw_TileRow
+
+		; deform
 		bsr.s	LZ1_ApplyDeformWater
 		jmp	(ShakeScreen_Setup).w
 ; ---------------------------------------------------------------------------

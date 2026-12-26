@@ -81,8 +81,8 @@ GHZ1_Deform:
 		move.w	d0,(Camera_Y_pos_BG_copy).w					; save 1.5625%
 	else
 		move.w	(Camera_Y_pos_copy).w,d0					; 100% to d0 ($1000)
-		andi.w	#$7FF,d0							; camera limit 50% ($800)
-		lsr.w	#5,d0								; get 3.125% ($40)
+		and.w	(Screen_Y_wrap_value).w,d0					; wrap value
+		lsr.w	#5,d0								; get 3.125%
 		neg.w	d0
 		addi.w	#32,d0
 		bpl.s	.limity
