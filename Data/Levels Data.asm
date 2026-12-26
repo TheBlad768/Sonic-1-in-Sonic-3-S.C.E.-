@@ -51,49 +51,49 @@ LevelLoadPointer:
 		; GHZ
 		incfile.ba	GHZ_8x8_KosPM, "Levels/GHZ/Tiles/Primary.kospm"
 		incfile.ba	GHZ_16x16_Unc, "Levels/GHZ/Blocks/Primary.unc"
-		incfile.ba	GHZ_128x128_KosP, "Levels/GHZ/Chunks/Primary.kosp"
-		incfile.ba	GHZ1_128x128_KosP, "Levels/GHZ/Chunks/Act 1 Secondary.kosp"
-		incfile.ba	GHZ2_128x128_KosP, "Levels/GHZ/Chunks/Act 2 Secondary.kosp"
-		incfile.ba	GHZ3_128x128_KosP, "Levels/GHZ/Chunks/Act 3 Secondary.kosp"
+		incfile.ba	GHZ_64x64_KosP, "Levels/GHZ/Chunks/Primary.kosp"
+		incfile.ba	GHZ1_64x64_KosP, "Levels/GHZ/Chunks/Act 1 Secondary.kosp"
+		incfile.ba	GHZ2_64x64_KosP, "Levels/GHZ/Chunks/Act 2 Secondary.kosp"
+		incfile.ba	GHZ3_64x64_KosP, "Levels/GHZ/Chunks/Act 3 Secondary.kosp"
 
 		; MZ
 		incfile.ba	MZ_8x8_KosPM, "Levels/MZ/Tiles/Primary.kospm"
 		incfile.ba	MZ_16x16_Unc, "Levels/MZ/Blocks/Primary.unc"
-		incfile.ba	MZ_128x128_KosP, "Levels/MZ/Chunks/Primary.kosp"
-		incfile.ba	MZ1_128x128_KosP, "Levels/MZ/Chunks/Act 1 Secondary.kosp"
-		incfile.ba	MZ3_128x128_KosP, "Levels/MZ/Chunks/Act 3 Secondary.kosp"
+		incfile.ba	MZ_64x64_KosP, "Levels/MZ/Chunks/Primary.kosp"
+		incfile.ba	MZ1_64x64_KosP, "Levels/MZ/Chunks/Act 1 Secondary.kosp"
+		incfile.ba	MZ3_64x64_KosP, "Levels/MZ/Chunks/Act 3 Secondary.kosp"
 
 		; SYZ
 		incfile.ba	SYZ_8x8_KosPM, "Levels/SYZ/Tiles/Primary.kospm"
 		incfile.ba	SYZ_16x16_Unc, "Levels/SYZ/Blocks/Primary.unc"
-		incfile.ba	SYZ_128x128_KosP, "Levels/SYZ/Chunks/Primary.kosp"
-		incfile.ba	SYZ1_128x128_KosP, "Levels/SYZ/Chunks/Act 1 Secondary.kosp"
-		incfile.ba	SYZ2_128x128_KosP, "Levels/SYZ/Chunks/Act 2 Secondary.kosp"
-		incfile.ba	SYZ3_128x128_KosP, "Levels/SYZ/Chunks/Act 3 Secondary.kosp"
+		incfile.ba	SYZ_64x64_KosP, "Levels/SYZ/Chunks/Primary.kosp"
+		incfile.ba	SYZ1_64x64_KosP, "Levels/SYZ/Chunks/Act 1 Secondary.kosp"
+		incfile.ba	SYZ2_64x64_KosP, "Levels/SYZ/Chunks/Act 2 Secondary.kosp"
+		incfile.ba	SYZ3_64x64_KosP, "Levels/SYZ/Chunks/Act 3 Secondary.kosp"
 
 		; LZ
 		incfile.ba	LZ_8x8_KosPM, "Levels/LZ/Tiles/Primary.kospm"
 		incfile.ba	LZ_16x16_Unc, "Levels/LZ/Blocks/Primary.unc"
-		incfile.ba	LZ_128x128_KosP, "Levels/LZ/Chunks/Primary.kosp"
-		incfile.ba	LZ1_128x128_KosP, "Levels/LZ/Chunks/Act 1 Secondary.kosp"
-		incfile.ba	LZ2_128x128_KosP, "Levels/LZ/Chunks/Act 2 Secondary.kosp"
-		incfile.ba	LZ3_128x128_KosP, "Levels/LZ/Chunks/Act 3 Secondary.kosp"
-		incfile.ba	SBZ3_128x128_KosP, "Levels/LZ/Chunks/SBZ3 Secondary.kosp"
+		incfile.ba	LZ_64x64_KosP, "Levels/LZ/Chunks/Primary.kosp"
+		incfile.ba	LZ1_64x64_KosP, "Levels/LZ/Chunks/Act 1 Secondary.kosp"
+		incfile.ba	LZ2_64x64_KosP, "Levels/LZ/Chunks/Act 2 Secondary.kosp"
+		incfile.ba	LZ3_64x64_KosP, "Levels/LZ/Chunks/Act 3 Secondary.kosp"
+		incfile.ba	SBZ3_64x64_KosP, "Levels/LZ/Chunks/SBZ3 Secondary.kosp"
 
 		; SLZ
 		incfile.ba	SLZ_8x8_KosPM, "Levels/SLZ/Tiles/Primary.kospm"
 		incfile.ba	SLZ_16x16_Unc, "Levels/SLZ/Blocks/Primary.unc"
-		incfile.ba	SLZ_128x128_KosP, "Levels/SLZ/Chunks/Primary.kosp"
+		incfile.ba	SLZ_64x64_KosP, "Levels/SLZ/Chunks/Primary.kosp"
 
 		; SBZ
 		incfile.ba	SBZ_8x8_KosPM, "Levels/SBZ/Tiles/Primary.kospm"
 		incfile.ba	SBZ_16x16_Unc, "Levels/SBZ/Blocks/Primary.unc"
-		incfile.ba	SBZ_128x128_KosP, "Levels/SBZ/Chunks/Primary.kosp"
-		incfile.ba	SBZ1_128x128_KosP, "Levels/SBZ/Chunks/Act 1 Secondary.kosp"
-		incfile.ba	SBZ2_128x128_KosP, "Levels/SBZ/Chunks/Act 2 Secondary.kosp"
+		incfile.ba	SBZ_64x64_KosP, "Levels/SBZ/Chunks/Primary.kosp"
+		incfile.ba	SBZ1_64x64_KosP, "Levels/SBZ/Chunks/Act 1 Secondary.kosp"
+		incfile.ba	SBZ2_64x64_KosP, "Levels/SBZ/Chunks/Act 2 Secondary.kosp"
 
 		; Ending
-		incfile.ba	Ending_128x128_KosP, "Levels/GHZ/Chunks/Ending.kosp"
+		incfile.ba	Ending_64x64_KosP, "Levels/GHZ/Chunks/Ending.kosp"
 
 ; ===========================================================================
 ; Collision data

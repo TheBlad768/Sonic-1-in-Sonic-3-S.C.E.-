@@ -510,7 +510,7 @@ Obj_BossBall_Scaled:
 .delete
 
 		; restore primary chunks
-		QueueKosPlus	GHZ_128x128_KosP, Chunk_table
+		QueueKosPlus	GHZ_64x64_KosP, Chunk_table
 
 		; update time counter
 		move.b	#1,(Update_HUD_timer).w

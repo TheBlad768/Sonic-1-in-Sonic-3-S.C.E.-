@@ -662,7 +662,7 @@ Obj_BossFire_Scaled:
 .delete
 
 		; restore primary chunks
-		QueueKosPlus	MZ_128x128_KosP, Chunk_table
+		QueueKosPlus	MZ_64x64_KosP, Chunk_table
 
 		; update time counter
 		move.b	#1,(Update_HUD_timer).w
