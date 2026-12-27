@@ -64,6 +64,10 @@ Please read the [license](LICENSE) before using this project.
 
     - There are no hardcoded things as there were in the original Sonic 3 & Knuckles. Complete freedom in your work;
 
+- New 64x64 level chunks format.
+
+    - Now the structure of the levels will be even more unique and complex.
+
 - Changed level layout format. Now there are two bytes for chunk IDs:
 
     - This will allow you to create more chunks for levels because there will be no one-byte limit here. This will allow you to port levels even from Sonic CD;
@@ -136,7 +140,7 @@ Please read the [license](LICENSE) before using this project.
 
 ## How to build the ROM
 
-To build this, use build.bat if you're a Windows user, or build.sh if you're a Linux user. The built ROM will be called 'S1S3.gen'. Use build_debug for debug things. The built ROM will be called 'S1S3.debug.gen'.
+To build this, use `build.bat` if you're a Windows user, or `build.sh` if you're a Linux user. The built ROM will be called `S1S3.gen`. Use `build_debug` for debug things. The built ROM will be called `S1S3.debug.gen`.
 
 ## Quick start
 
@@ -283,9 +287,9 @@ Try to keep 2 passes at all times. If you see 3, 4 or more passes, you should fi
 - [ ] Act transitions. Levels have been edited to allow for these, but unfortunately they couldn't be implemented in time for SHC
 - [ ] Fix Knuckles' socks palette
 - [ ] SRAM
-- [ ] Fix and optimize all level chunks. At the moment it is difficult to create new layout because many chunks are available only in a certain act
+- [X] Fix and optimize all level chunks. At the moment it is difficult to create new layout because many chunks are available only in a certain act
 - [X] Super/Hyper transformations
-- [ ] Flamedriver has some [issues](https://github.com/flamewing/flamedriver/issues/25) that need to be addressed. Music speed-up is reset after 1UP. Continuous SFX have conflicts with other SFX. Continuous flag is not reset when playing normal SFX
+- [X] Flamedriver has some [issues](https://github.com/flamewing/flamedriver/issues/25) that need to be addressed. Music speed-up is reset after 1UP. Continuous SFX have conflicts with other SFX. Continuous flag is not reset when playing normal SFX
 - [ ] Tails' abilities (Flight cancel, Flight assist)
 - [ ] Tails tail does not flicker during invulnerability after taking damage
 - [ ] Change the art loading priority in PLC to avoid broken graphics during level appearance
